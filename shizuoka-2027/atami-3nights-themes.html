@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>아타미 3박 · 5가지 테마 비교 &amp; 1일 렌터카 조합</title>
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --surface: #ffffff;
+      --surface-soft: #f1ede4;
+      --ink: #1e242b;
+      --ink-sub: #54606e;
+      --line: #e4ded2;
+      --sea: #1d5b79;
+      --sea-soft: #e7f1f6;
+      --sakura: #c44b6c;
+      --sakura-soft: #fbecef;
+      --pine: #2d6a4f;
+      --pine-soft: #e7f4ed;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --radius: 16px;
+      --shadow: 0 6px 24px rgba(30, 36, 43, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 72px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #163f54 0%, #1d5b79 58%, #347791 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: rgba(255, 214, 224, 0.14);
+      pointer-events: none;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.9);
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .meta-box {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+    }
+    .meta-box strong {
+      display: block;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.78);
+      margin-bottom: 2px;
+      font-weight: 600;
+    }
+
+    /* Notice strip */
+    .season-strip {
+      margin-top: 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--sakura);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+      box-shadow: var(--shadow);
+    }
+    .season-strip strong { color: var(--sakura); }
+    .season-list {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      color: var(--ink-sub);
+    }
+    .season-list li { margin: 3px 0; }
+
+    /* Filter bar */
+    .section-head {
+      margin: 26px 0 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .filter-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink-sub);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-btn.active {
+      background: var(--sea);
+      border-color: var(--sea);
+      color: #fff;
+    }
+
+    /* Quick matrix */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 620px;
+    }
+    th, td {
+      padding: 11px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-soft);
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Theme cards */
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .card.hidden { display: none; }
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .card-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .num-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: var(--sea);
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .card h3 {
+      margin: 0;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+    }
+    .card-sub {
+      font-size: 13px;
+      color: var(--ink-sub);
+      margin: 2px 0 0;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .b-transit { background: var(--pine-soft); color: var(--pine); }
+    .b-car { background: var(--sea-soft); color: var(--sea); }
+    .b-season { background: var(--sakura-soft); color: var(--sakura); }
+    .b-warn { background: var(--amber-soft); color: var(--amber); }
+
+    .card-summary {
+      font-size: 14px;
+      margin: 8px 0 12px;
+      color: var(--ink);
+    }
+
+    .spots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 10px 0 14px;
+    }
+    .spot-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--sea);
+      background: var(--sea-soft);
+      padding: 5px 10px;
+      border-radius: 9px;
+    }
+    .spot-link:hover { filter: brightness(0.96); }
+
+    .pros-cons {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .pc-box {
+      background: var(--surface-soft);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 13px;
+    }
+    .pc-box strong {
+      display: block;
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+    .pc-box.pro strong { color: var(--pine); }
+    .pc-box.con strong { color: var(--amber); }
+    .pc-box ul {
+      margin: 0;
+      padding-left: 16px;
+      color: var(--ink-sub);
+    }
+    .pc-box li { margin: 2px 0; }
+
+    .card-actions {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pick-btn {
+      flex: 1 1 150px;
+      appearance: none;
+      border: 1.5px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      padding: 9px 12px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pick-btn:hover { border-color: var(--sea); }
+    .pick-btn.picked-car {
+      background: var(--sea);
+      border-color: var(--sea);
+      color: #fff;
+    }
+    .pick-btn.picked-transit {
+      background: var(--pine);
+      border-color: var(--pine);
+      color: #fff;
+    }
+
+    /* Interactive Builder */
+    .builder {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 2px solid var(--sea);
+      border-radius: 18px;
+      padding: 20px 18px;
+      box-shadow: var(--shadow);
+    }
+    .builder h2 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      color: var(--sea);
+    }
+    .builder-desc {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      color: var(--ink-sub);
+    }
+    .slot-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .slot {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .slot-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-sub);
+      margin-bottom: 4px;
+    }
+    .slot-val {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .slot-note {
+      font-size: 12.5px;
+      color: var(--ink-sub);
+      margin-top: 4px;
+    }
+    .alert-box {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      font-size: 13px;
+      background: var(--amber-soft);
+      color: #78350f;
+      display: none;
+    }
+    .alert-box.show { display: block; }
+    .builder-btns {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn-primary {
+      appearance: none;
+      border: none;
+      background: var(--sea);
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-ghost {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink-sub);
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-toast {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--pine);
+      font-weight: 600;
+      min-height: 18px;
+    }
+
+    /* FAQ / Timing box */
+    .info-box {
+      margin-top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .info-box h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+    }
+    .info-box p, .info-box li {
+      font-size: 13.5px;
+      color: var(--ink-sub);
+    }
+    .info-box ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+
+    .footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--ink-sub);
+    }
+
+    @media (min-width: 680px) {
+      .hero { padding: 28px 28px; }
+      .hero h1 { font-size: 26px; }
+      .meta-grid { grid-template-columns: repeat(4, 1fr); }
+      .pros-cons { grid-template-columns: 1fr 1fr; }
+      .slot-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Hero -->
+    <header class="hero">
+      <div class="eyebrow">🇯🇵 2027 겨울 가족여행 · 아타미 3박 방향 결정</div>
+      <h1>아타미 3박 · 5가지 테마 비교</h1>
+      <p>아타미 고라쿠엔 호텔 3박(1/26~29) 동안 <strong>1일 렌터카 확정</strong> 기준으로 매일 다른 컨셉을 고르기 위한 가족 비교 페이지입니다.</p>
+      <div class="meta-grid">
+        <div class="meta-box">
+          <strong>체류 기간</strong>
+          1/26(화) 오후 ~ 1/29(금) 오전
+        </div>
+        <div class="meta-box">
+          <strong>렌터카 확정</strong>
+          아타미역 픽업·반납 1일 (27일 or 28일)
+        </div>
+        <div class="meta-box">
+          <strong>식사 조건</strong>
+          조식 포함 · 석식 외부 (웨이팅 회피)
+        </div>
+        <div class="meta-box">
+          <strong>체력 &amp; 스타일</strong>
+          도보 OK · 온천 선호 · 편의점 야식
+        </div>
+      </div>
+    </header>
+
+    <!-- Season highlight -->
+    <section class="season-strip">
+      <strong>🌸 1월 말 아타미 시즌 포인트 (2027.1.26~29)</strong>
+      <ul class="season-list">
+        <li><strong>이른 벚꽃 &amp; 매화 동시 시즌</strong>: 이토가와 아타미자쿠라 축제(1/9~2/7, 17시 야간 라이트업) + 아타미 매화원 축제(1/9~3/7)</li>
+        <li><strong>겨울 맑은 하늘</strong>: 1년 중 후지산이 가장 선명하게 잘 보이는 시기 (오전 조망 확률 최고)</li>
+        <li><strong>꼭 기억할 일정 제약</strong>: <strong>MOA 미술관은 목요일(1/28) 휴관</strong> · <strong>1/28(목) 아침</strong> 큰 캐리어 나리타 호텔로 택배 발송</li>
+      </ul>
+    </section>
+
+    <!-- Quick Comparison Table -->
+    <div class="section-head">
+      <h2>한눈에 비교하기</h2>
+      <div class="filters" role="tablist" aria-label="테마 필터">
+        <button class="filter-btn active" data-filter="all">전체 (5)</button>
+        <button class="filter-btn" data-filter="transit">🚆 대중교통 최적 (2)</button>
+        <button class="filter-btn" data-filter="car">🚗 1일 렌터카 추천 (3)</button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>테마</th>
+            <th>핵심 분위기</th>
+            <th>렌터카 궁합</th>
+            <th>웨이팅 위험</th>
+            <th>겨울·날씨 변수</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>① 아타미 이른 봄 · 아트 · 온천</strong></td>
+            <td>벚꽃·매화·바다 미술관·온천</td>
+            <td>🚆 차 없는 게 편함</td>
+            <td>낮음</td>
+            <td><strong>MOA 목(1/28) 휴관</strong></td>
+          </tr>
+          <tr>
+            <td><strong>② 이즈 반도 화산 · 바다 절벽</strong></td>
+            <td>360도 분화구·태평양 절벽</td>
+            <td>🚗 렌터카 1일 강력 추천</td>
+            <td>낮음~보통</td>
+            <td>오무로야마 16시 마감·강풍 운휴<br />해안가라 결빙 위험 최소</td>
+          </tr>
+          <tr>
+            <td><strong>③ 후지산 정면 파노라마</strong></td>
+            <td>스루가만+후지산 정면 뷰</td>
+            <td>🚗 렌터카 1일 강력 추천</td>
+            <td>낮음~보통</td>
+            <td>맑은 날 효과 극대화<br />고지대 이동 시 스노우타이어 권장</td>
+          </tr>
+          <tr>
+            <td><strong>④ 하코네 호수 · 산악 휴양</strong></td>
+            <td>아시노코·신사·로프웨이</td>
+            <td>🚗 가능 (또는 대중교통 루프)</td>
+            <td><strong>높음</strong> (인기 스팟)</td>
+            <td>고지대 결빙·<strong>스노우타이어 필수</strong></td>
+          </tr>
+          <tr>
+            <td><strong>⑤ 오다와라 · 마나즈루 소도시</strong></td>
+            <td>성터 공원·어항·해안 숲길</td>
+            <td>🚆 JR 15~20분 직통</td>
+            <td>낮음</td>
+            <td>날씨 무관 (흐린 날 플랜 B 최적)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 5 Theme Cards -->
+    <div class="section-head">
+      <h2>5가지 테마 상세 보기</h2>
+      <span style="font-size:12.5px; color:var(--ink-sub);">아래 버튼으로 마음에 드는 조합을 직접 눌러보세요</span>
+    </div>
+
+    <section class="cards" id="theme-cards">
+      <!-- Theme 1 -->
+      <article class="card" data-mode="transit" data-id="t1">
+        <div class="card-top">
+          <div class="card-title-wrap">
+            <span class="num-badge">1</span>
+            <div>
+              <h3>아타미 이른 봄 · 아트 · 온천</h3>
+              <p class="card-sub">1월 말 아타미에서만 누릴 수 있는 시즌 특화 힐링 데이</p>
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge b-transit">🚆 대중교통 최적</span>
+            <span class="badge b-season">🌸 1월 말 절정</span>
+            <span class="badge b-warn">⚠️ MOA 목(1/28) 휴관</span>
+          </div>
+        </div>
+        <p class="card-summary">
+          일본에서 가장 먼저 피는 벚꽃과 매화, 바다를 내려다보는 건축 미술관, 그리고 호텔 온천(Fuua 포함)을 느긋하게 묶는 코스입니다. 아타미 시내는 언덕과 좁은 길이 많아 <strong>차 없이 셔틀·도보·택시로 다니는 편이 훨씬 쾌적</strong>합니다.
+        </p>
+        <div class="spots">
+          <a class="spot-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=MOA+Museum+of+Art+Atami">📍 MOA 미술관</a>
+          <a class="spot-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Atami+Plum+Garden">📍 아타미 매화원</a>
+          <a class="spot-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Itokawa+Promenade+Atami">📍 이토가와 벚꽃길</a>
+          <a class="spot-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Kinomiya+Shrine+Atami">📍 키노미야 신사</a>
+        </div>
+        <div class="pros-cons">
+          <div class="pc-box pro">
+            <strong>👍 장점</strong>
+            <ul>
+              <li>1월 말 시즈오카·아타미 여행의 계절감(벚꽃+매화+온천)을 가장 잘 살림</li>
+              <li>이동 피로 적고, 1/26(화) 오후와 1/27(수)에 나눠 배치하기 좋음</li>
+              <li>저녁 17시 이후 이토가와 벚꽃 야간 라이트업 산책 가능</li>
+            </ul>
+          </div>
+          <div class="pc-box con">
+            <strong>💡 고려할 점</strong>
+            <ul>
+              <li>MOA 미술관은 <strong>매주 목요일(1/28) 휴관</strong> → 화(1/26) 또는 수(1/27) 배치 필요</li>
+              <li>아타미 시내 유명 식당은 수요일 휴무가 종종 있어 사전 예약·영업일 체크 필수</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card-actions">
+          <button class="pick-btn" data-action="transit" data-id="t1">🚆 차 없는 날로 담기</button>
+        </div>
+      </article>
+
+      <!-- Theme 2 -->
+      <article class="card" data-mode="car" data-id="t2">
+        <div class="card-top">
+          <div class="card-title-wrap">
+            <span class="num-badge">2</span>
+            <div>
+              <h3>이즈 반도 화산 · 바다 절벽 드라이브</h3>
+              <p class="card-sub">이토 · 이즈코겐 · 오무로야마 · 조가사키 해안 (아타미 남쪽)</p>
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge b-car">🚗 1일 렌터카 강력 추천</span>
+            <span class="badge b-season">🌋 360도 파노라마</span>
+          </div>
+        </div>
+        <p class="card-summary">
+          아타미에서 남쪽 해안도로를 따라 내려가며 <strong>오무로야마 분화구 리프트(후지산+태평양 360도 뷰)</strong>와 <strong>조가사키 해안 절벽·출렁다리</strong>를 묶는 대자연 드라이브 코스입니다. 대중교통은 버스 배차가 길어 <strong>1일 렌터카 효율이 가장 높은 후보</strong>입니다.
+        </p>
+        <div class="spots">
+          <a class="spot-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Mount+Omuro+Ito">📍 오무로야마 리프트</a>
+          <a class="spot-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Jogasaki+Coast+Kadowaki+Suspension+Bridge">📍 조가사키 해안 출렁다리</a>
+          <a class="spot-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Ito+Marine+Town">📍 이토 해안 · 해산물</a>
+        </div>
+        <div class="pros-cons">
+          <div class="pc-box pro">
+            <strong>👍 장점</strong>
+            <ul>
+              <li>해안가 중심이라 1월 말에도 <strong>눈·결빙 부담이 가장 적은</strong> 안전 드라이브</li>
+              <li>아타미 시내와 완전히 다른 화산·절벽 대자연 스케일</li>
+              <li>이토·이즈코겐 킨메다이(금눈돔)·해산물 맛집 선택지가 풍부</li>
+            </ul>
+          </div>
+          <div class="pc-box con">
+            <strong>💡 고려할 점</strong>
+            <ul>
+              <li>오무로야마 리프트는 동계 <strong>16:00 탑승 마감</strong> &amp; 강풍 시 운휴 가능</li>
+              <li>산 정상 바람이 강하므로 방풍 패딩·장갑 필수</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card-actions">
+          <button class="pick-btn" data-action="car" data-id="t2">🚗 렌터카 1일 코스로 선택</button>
+        </div>
+      </article>
+
+      <!-- Theme 3 -->
+      <article class="card" data-mode="car" data-id="t3">
+        <div class="card-top">
+          <div class="card-title-wrap">
+            <span class="num-badge">3</span>
+            <div>
+              <h3>후지산 정면 파노라마 드라이브</h3>
+              <p class="card-sub">이즈 파노라마 파크 · 미시마 스카이워크 · 누마즈항 (아타미 서·북쪽)</p>
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge b-car">🚗 1일 렌터카 강력 추천</span>
+            <span class="badge b-season">🗻 겨울 후지산 절정</span>
+          </div>
+        </div>
+        <p class="card-summary">
+          겨울철 가장 선명하게 드러나는 <strong>후지산 정면 뷰</strong>에 올인하는 날입니다. 로프웨이 정상 ‘아오 테라스’에서 스루가만 너머 후지산을 보고, 미시마 스카이워크와 누마즈항 신선한 해산물까지 차로 40~50분 권역에서 깔끔하게 연결합니다.
+        </p>
+        <div class="spots">
+          <a class="spot-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Izu+Panorama+Park">📍 이즈 파노라마 파크</a>
+          <a class="spot-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Mishima+Skywalk">📍 미시마 스카이워크</a>
+          <a class="spot-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Numazu+Port">📍 누마즈항</a>
+        </div>
+        <div class="pros-cons">
+          <div class="pc-box pro">
+            <strong>👍 장점</strong>
+            <ul>
+              <li>시즈오카 여행의 상징인 <strong>압도적인 겨울 후지산 뷰</strong>를 가족 사진으로 남기기 최고</li>
+              <li>아타미에서 편도 40~50분대로 주행 거리가 부담스럽지 않음</li>
+              <li>누마즈항 해산물·장어 등 식사 만족도가 매우 높음</li>
+            </ul>
+          </div>
+          <div class="pc-box con">
+            <strong>💡 고려할 점</strong>
+            <ul>
+              <li>흐리거나 구름이 많으면 체감 만족도 하락 → <strong>27·28일 중 더 맑은 날</strong> 배치 유리</li>
+              <li>아타미↔미시마 고갯길(하코네 남쪽)을 넘으므로 <strong>스노우타이어 옵션 권장</strong></li>
+            </ul>
+          </div>
+        </div>
+        <div class="card-actions">
+          <button class="pick-btn" data-action="car" data-id="t3">🚗 렌터카 1일 코스로 선택</button>
+        </div>
+      </article>
+
+      <!-- Theme 4 -->
+      <article class="card" data-mode="car" data-id="t4">
+        <div class="card-top">
+          <div class="card-title-wrap">
+            <span class="num-badge">4</span>
+            <div>
+              <h3>하코네 호수 · 산악 클래식</h3>
+              <p class="card-sub">아시노코 유람선 · 하코네 신사 · 오와쿠다니 · 미술관 (아타미 북쪽)</p>
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge b-car">🚗 렌터카 (또는 대중교통 루프)</span>
+            <span class="badge b-warn">⚠️ 스노우타이어 필수 · 웨이팅 주의</span>
+          </div>
+        </div>
+        <p class="card-summary">
+          아타미 바로 위쪽의 유명 산악 온천지 하코네를 당일치기로 다녀오는 코스입니다. 아시노코 호수·유람선·하코네 신사·오와쿠다니 화산 지대·폴라/조각의 숲 미술관 등 볼거리가 다양하지만, <strong>겨울 고지대 운전과 관광객 웨이팅</strong>이 변수입니다.
+        </p>
+        <div class="spots">
+          <a class="spot-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Hakone+Shrine">📍 하코네 신사</a>
+          <a class="spot-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Owakudani+Hakone">📍 오와쿠다니</a>
+          <a class="spot-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Lake+Ashi+Hakone">📍 아시노코 호수</a>
+          <a class="spot-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Hakone+Open+Air+Museum">📍 조각의 숲 미술관</a>
+        </div>
+        <div class="pros-cons">
+          <div class="pc-box pro">
+            <strong>👍 장점</strong>
+            <ul>
+              <li>“일본 대표 명소” 느낌의 호수+신사+화산+미술관을 한 번에 경험</li>
+              <li>아타미와 직선거리가 매우 가까움 (아시노코까지 차로 약 40~50분)</li>
+            </ul>
+          </div>
+          <div class="pc-box con">
+            <strong>💡 고려할 점</strong>
+            <ul>
+              <li>5개 테마 중 <strong>관광객 웨이팅(신사 토리이·로프웨이·식당)이 가장 많은 편</strong></li>
+              <li>해발 700~1,000m 고지대라 1월 말 노면 결빙 가능 → <strong>스노우타이어 필수</strong></li>
+            </ul>
+          </div>
+        </div>
+        <div class="card-actions">
+          <button class="pick-btn" data-action="car" data-id="t4">🚗 렌터카 1일 코스로 선택</button>
+        </div>
+      </article>
+
+      <!-- Theme 5 -->
+      <article class="card" data-mode="transit" data-id="t5">
+        <div class="card-top">
+          <div class="card-title-wrap">
+            <span class="num-badge">5</span>
+            <div>
+              <h3>오다와라 · 마나즈루 가벼운 전철 소도시</h3>
+              <p class="card-sub">아타미에서 JR 도카이도선 15~20분 · 성터 공원 + 어항 + 해안 숲길</p>
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge b-transit">🚆 대중교통 100% 최적</span>
+            <span class="badge b-season">🏯 로컬 산책 결</span>
+          </div>
+        </div>
+        <p class="card-summary">
+          아타미역에서 전철로 15~20분이면 닿는 근교 소도시 코스입니다. <strong>오다와라성 공원(성터 산책)</strong>과 로컬 어항 해산물, 혹은 조용한 <strong>마나즈루 반도 해안 숲길</strong>을 웨이팅 거의 없이 느긋하게 걸을 수 있습니다.
+        </p>
+        <div class="spots">
+          <a class="spot-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Odawara+Castle+Park">📍 오다와라성 공원</a>
+          <a class="spot-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Odawara+Fishing+Port">📍 오다와라 어항</a>
+          <a class="spot-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Manazuru+Peninsula+Cape">📍 마나즈루 반도</a>
+        </div>
+        <div class="pros-cons">
+          <div class="pc-box pro">
+            <strong>👍 장점</strong>
+            <ul>
+              <li>환승 없이 전철 1방(15~20분), 웨이팅과 이동 피로가 매우 적음</li>
+              <li>성터·바닷가·조용한 동네 산책 결을 좋아하시는 취향에 딱 맞음</li>
+              <li>강풍이나 흐린 날에도 타격이 적어 <strong>우천·강풍 시 플랜 B</strong>로도 완벽</li>
+            </ul>
+          </div>
+          <div class="pc-box con">
+            <strong>💡 고려할 점</strong>
+            <ul>
+              <li>②·③처럼 압도적인 대자연 랜드마크보다는 차분하고 소소한 소도시 분위기</li>
+              <li>반나절~여유 하루 분량이라 아타미 온천·휴식과 묶기 좋음</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card-actions">
+          <button class="pick-btn" data-action="transit" data-id="t5">🚆 차 없는 날로 담기</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Interactive Combo Builder -->
+    <section class="builder" id="builder">
+      <h2>🧩 우리 가족 아타미 3박 조합 만들어 보기</h2>
+      <p class="builder-desc">
+        위 카드에서 <strong>🚗 렌터카 1일 테마(1개)</strong>와 <strong>🚆 차 없는 날 테마(1~2개)</strong>를 고르면 3박 배치를 미리 볼 수 있습니다.
+      </p>
+
+      <div class="slot-grid">
+        <div class="slot">
+          <div class="slot-label">2일차 · 1/26(화) 오후 (차 없음)</div>
+          <div class="slot-val" id="slot-d2">아타미 입성 · 온천 워밍업</div>
+          <div class="slot-note" id="note-d2">시즈오카 → 신칸센(36분) → 고라쿠엔 체크인 · 이토가와 벚꽃 야간 산책</div>
+        </div>
+        <div class="slot">
+          <div class="slot-label">3일차 · 1/27(수) 풀데이</div>
+          <div class="slot-val" id="slot-d3">🚆 ① 아타미 이른 봄 · 아트 · 온천</div>
+          <div class="slot-note" id="note-d3">MOA 미술관(수요일 영업) + 아타미 매화원 + 호텔 온천</div>
+        </div>
+        <div class="slot">
+          <div class="slot-label">4일차 · 1/28(목) 풀데이</div>
+          <div class="slot-val" id="slot-d4">🚗 렌터카 1일 테마를 골라주세요</div>
+          <div class="slot-note" id="note-d4">아침 외출 전 큰 캐리어 나리타 택배 발송 · 아타미역 렌터카 픽업/반납</div>
+        </div>
+      </div>
+
+      <div class="alert-box" id="combo-alert"></div>
+
+      <div class="builder-btns">
+        <button class="btn-primary" id="copy-btn">📋 선택한 조합 카톡방용 텍스트 복사</button>
+        <button class="btn-ghost" id="reset-btn">초기화</button>
+      </div>
+      <div class="copy-toast" id="copy-toast"></div>
+    </section>
+
+    <!-- Rental car timing Q&A -->
+    <section class="info-box">
+      <h3>🚗 렌터카 날짜(27일 vs 28일), 지금 당장 정해야 할까?</h3>
+      <p><strong>아니요, 당장 확정하지 않아도 괜찮습니다!</strong> 다만 아래 두 가지만 기준점으로 잡아두면 결정이 아주 쉬워집니다.</p>
+      <ul>
+        <li><strong>MOA 미술관(테마 ①)을 가기로 확정하면</strong>: MOA가 <strong>목요일(1/28) 휴관</strong>이라, 자연스럽게 <strong>1/27(수) = 아타미 시내/MOA(차 없음)</strong>, <strong>1/28(목) = 렌터카 1일 드라이브</strong> 배치가 제일 깔끔합니다. *(1/28 아침 호텔 프런트에 큰 캐리어 택배 맡기고 셔틀로 아타미역 나가서 차 픽업!)*</li>
+        <li><strong>날씨(후지산 조망·오무로야마 강풍)에 맞춰 유연하게 정하고 싶다면</strong>: 1월 말 평일(수·목)은 극성수기가 아니라 여유가 있는 편이지만, <strong>테마 ③(후지산/미시마)이나 ④(하코네)</strong>처럼 <strong>스노우타이어 장착 차량</strong>이 필요한 경우엔 출발 1~2주 전에는 날짜를 예약해 두는 편이 안전합니다. *(무료 취소 가능 기간을 확인하고 예약 권장)*</li>
+      </ul>
+    </section>
+
+    <!-- Bonus walking pool teaser -->
+    <section class="info-box">
+      <h3>🌅 보너스: 공식 일정 외 ‘아침 자유 산책 스팟’ (안 가도 되는 선택 풀)</h3>
+      <p>후쿠오카 여행 때처럼 공식 일정 전 이른 아침이나 여유 시간에 가볍게 걸어볼 수 있는 <strong>언덕/전망대 · 조용한 신사 · 주택가 풍경 · 성터 · 바닷가</strong> 스팟들은 테마가 확정되면 숙소별 도보 동선과 함께 별도 페이지로 정리해 드릴 예정입니다.</p>
+      <ul>
+        <li><strong>시즈오카(1/26 아침)</strong>: 슨푸성 공원 해자 산책 · 센겐신사~시즈하타산 언덕길</li>
+        <li><strong>아타미(1/27~29 아침)</strong>: 아타미 항·바닷가 방파제 · 아타미성/아이조메 언덕 주택가 · 이토가와 벚꽃 강변 · 이른 아침 키노미야/이즈산 신사</li>
+      </ul>
+    </section>
+
+    <footer class="footer">
+      2027 겨울 일본 가족여행 · 사전 논의용 비교 자료 (세부 일정은 테마 확정 후 작성)
+    </footer>
+  </div>
+
+  <script>
+    const THEMES = {
+      t1: { short: '① 아타미 이른 봄 · 아트 · 온천', mode: 'transit', note: 'MOA 미술관(화/수 가능 · 목 휴관) + 아타미 매화원 + 이토가와 벚꽃 + 호텔 온천' },
+      t2: { short: '② 이즈 반도 화산 · 바다 절벽', mode: 'car', note: '오무로야마 리프트(16시 마감) + 조가사키 해안 + 이토 해산물 (결빙 부담 최소)' },
+      t3: { short: '③ 후지산 정면 파노라마', mode: 'car', note: '이즈 파노라마 파크 + 미시마 스카이워크 + 누마즈항 (맑은 날 최강 · 스노우타이어 권장)' },
+      t4: { short: '④ 하코네 호수 · 산악 클래식', mode: 'car', note: '아시노코 + 하코네 신사 + 오와쿠다니 (스노우타이어 필수 · 웨이팅 주의)' },
+      t5: { short: '⑤ 오다와라 · 마나즈루 전철 소도시', mode: 'transit', note: 'JR 15~20분 직통 · 오다와라성 공원·어항 또는 마나즈루 해안 숲길 (날씨 무관)' }
+    };
+
+    let selectedCar = 't2';
+    let selectedTransit = ['t1'];
+
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.card');
+    const pickBtns = document.querySelectorAll('.pick-btn');
+    const slotD2 = document.getElementById('slot-d2');
+    const noteD2 = document.getElementById('note-d2');
+    const slotD3 = document.getElementById('slot-d3');
+    const noteD3 = document.getElementById('note-d3');
+    const slotD4 = document.getElementById('slot-d4');
+    const noteD4 = document.getElementById('note-d4');
+    const comboAlert = document.getElementById('combo-alert');
+    const copyToast = document.getElementById('copy-toast');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        cards.forEach(card => {
+          card.classList.toggle('hidden', f !== 'all' && card.dataset.mode !== f);
+        });
+      });
+    });
+
+    function renderSelection() {
+      pickBtns.forEach(btn => {
+        const id = btn.dataset.id;
+        const action = btn.dataset.action;
+        btn.classList.remove('picked-car', 'picked-transit');
+        if (action === 'car') {
+          const on = selectedCar === id;
+          btn.classList.toggle('picked-car', on);
+          btn.textContent = on ? '✅ 렌터카 1일 코스로 선택됨' : '🚗 렌터카 1일 코스로 선택';
+        } else {
+          const on = selectedTransit.includes(id);
+          btn.classList.toggle('picked-transit', on);
+          btn.textContent = on ? '✅ 차 없는 날에 담김' : '🚆 차 없는 날로 담기';
+        }
+      });
+
+      // Slot rendering logic
+      if (selectedTransit.length === 2) {
+        slotD2.textContent = '🚆 ① 아타미 시내 · 벚꽃 · 온천 (전반)';
+        noteD2.textContent = '시즈오카 → 아타미 체크인 후 이토가와 벚꽃(야간 라이트업) & 아타미 온천 (MOA는 수요일 오전 연계 가능)';
+        slotD3.textContent = '🚆 ⑤ 오다와라 · 마나즈루 (+ ① 나머지)';
+        noteD3.textContent = '전철 15~20분 오다와라성/어항 산책 + 오후 아타미 매화원 또는 MOA 미술관';
+      } else if (selectedTransit.length === 1) {
+        const t = THEMES[selectedTransit[0]];
+        slotD2.textContent = '아타미 입성 · 온천 워밍업';
+        noteD2.textContent = '시즈오카 → 신칸센(36분) → 고라쿠엔 체크인 · 이토가와 벚꽃 야간 산책 & 호텔 온천';
+        slotD3.textContent = '🚆 ' + t.short;
+        noteD3.textContent = t.note;
+      } else {
+        slotD2.textContent = '아타미 입성 · 온천 워밍업';
+        noteD2.textContent = '시즈오카 → 신칸센(36분) → 고라쿠엔 체크인';
+        slotD3.textContent = '🚆 차 없는 날 테마를 골라주세요';
+        noteD3.textContent = '① 아타미 꽃·MOA·온천 또는 ⑤ 오다와라·마나즈루 중 선택 추천';
+      }
+
+      if (selectedCar) {
+        const c = THEMES[selectedCar];
+        slotD4.textContent = '🚗 ' + c.short;
+        noteD4.textContent = c.note + ' · (아침에 큰 캐리어 나리타 택배 발송 후 아타미역 렌터카 픽업)';
+      } else {
+        slotD4.textContent = '🚗 렌터카 1일 테마를 골라주세요';
+        noteD4.textContent = '② 이즈 반도 / ③ 후지산 파노라마 / ④ 하코네 중 1개 선택';
+      }
+
+      // Smart tips
+      const alerts = [];
+      if (selectedCar === 't4') {
+        alerts.push('⚠️ 하코네(④)는 1월 말 결빙 가능성으로 스노우타이어가 필수이며, 5개 중 웨이팅 변수가 가장 큰 편입니다.');
+      }
+      if (selectedCar === 't3') {
+        alerts.push('💡 후지산 파노라마(③)는 날씨 영향이 크므로, 출발 전 일기예보를 보고 27·28일 중 더 맑은 날로 렌터카를 배치하면 좋습니다. (단, MOA 방문 시 목요일 휴관 체크!)');
+      }
+      if (selectedCar === 't2') {
+        alerts.push('💡 이즈 반도(②)는 해안가라 겨울 결빙 부담이 가장 적습니다. 오무로야마 리프트는 동계 16시 마감이므로 오전~점심 배치 추천!');
+      }
+      comboAlert.innerHTML = alerts.join('<br />');
+      comboAlert.classList.toggle('show', alerts.length > 0);
+    }
+
+    pickBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.id;
+        const action = btn.dataset.action;
+        if (action === 'car') {
+          selectedCar = (selectedCar === id) ? null : id;
+        } else {
+          if (selectedTransit.includes(id)) {
+            selectedTransit = selectedTransit.filter(x => x !== id);
+          } else {
+            selectedTransit.push(id);
+          }
+        }
+        copyToast.textContent = '';
+        renderSelection();
+      });
+    });
+
+    document.getElementById('reset-btn').addEventListener('click', () => {
+      selectedCar = 't2';
+      selectedTransit = ['t1'];
+      copyToast.textContent = '';
+      renderSelection();
+    });
+
+    document.getElementById('copy-btn').addEventListener('click', async () => {
+      const carText = selectedCar ? THEMES[selectedCar].short : '미선택';
+      const trText = selectedTransit.length
+        ? selectedTransit.map(id => THEMES[id].short).join(' + ')
+        : '미선택';
+      const summary = [
+        '[2027 겨울 일본 가족여행 · 아타미 3박 테마 선택]',
+        `- 🚗 렌터카 1일 코스: ${carText}`,
+        `- 🚆 차 없는 날 코스: ${trText}`,
+        '- 렌터카 날짜(1/27 vs 1/28): MOA 휴관일(목) 및 날씨 보고 확정'
+      ].join('\n');
+      try {
+        await navigator.clipboard.writeText(summary);
+        copyToast.textContent = '✅ 복사 완료! 가족 카톡방에 바로 붙여넣기 하세요.';
+      } catch {
+        prompt('아래 내용을 복사해 주세요:', summary);
+      }
+    });
+
+    renderSelection();
+  </script>
+</body>
+</html>
