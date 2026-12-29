@@ -2,38 +2,38 @@
 <html lang="ko">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>유다서 릴레이 암송 · 5인 순서표</title>
+<title>유다서 릴레이 암송 쓰기 · 5인 순서표</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f7f5ee;color:#183d37;font:16px/1.5 system-ui,sans-serif;letter-spacing:-.035em}main{max-width:550px;margin:auto;padding:26px 16px}header{background:#154c43;color:white;padding:24px;border-radius:22px;position:relative;overflow:hidden}svg{position:absolute;right:-8px;top:6px;width:33%;height:116px}small{font-weight:650;color:#c1e7d6;letter-spacing:.06em}h1{font: bold clamp(22px,6.6vw,32px) serif;margin:10px 0 20px}progress{width:100%;height:7px;display:block;appearance:none;border:none;border-radius:10px;overflow:hidden;background:#46736a}progress::-webkit-progress-bar{background:#46736a}progress::-webkit-progress-value{background:#f5cd83}progress::-moz-progress-bar{background:#f5cd83}#count{float:right;color:#ffda92}h2{font-size:17px;margin:24px 0 11px}details{background:white;border:1px solid #dfE5dd;border-radius:16px;margin:9px 0;overflow:hidden}details[open]{border-color:#458171}summary{display:flex;align-items:center;gap:13px;cursor:pointer;padding:14px;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:'';width:7px;height:7px;border:solid #608377;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 6px 4px 2px}details[open] summary:after{transform:rotate(225deg)}b{background:#e8f1eb;border-radius:50%;width:42px;height:42px;display:grid;place-items:center;font-size:15px}strong{font-size:20px}span{display:block;color:#596e66;font-size:13px}em{margin-left:auto;font:14px system-ui;color:#48675e}.done b{background:#195849;color:white}section{padding:0 15px 16px;display:flex;flex-wrap:wrap;gap:7px}button{font:inherit;color:inherit;background:#fff;border:1px solid #c6d7cd;border-radius:10px;padding:9px 12px;cursor:pointer;min-height:44px}button[aria-pressed=true]{background:#195849;color:white}footer{text-align:center;font-size:13px;color:#556b62;margin:20px auto}#copy{width:100%;background:#154c43;color:white;font-weight:bold;margin-top:7px}textarea{width:100%;height:160px}
 summary b,em{flex-shrink:0}summary div{word-break:keep-all}@media(max-width:390px){summary{gap:8px;padding:12px 10px}strong{font-size:17px}em{font-size:12px}}
-</style>
+header p{font-size:15px;line-height:1.65;margin:0;color:#e2f4ef;word-break:keep-all}header h1{margin-bottom:13px;line-height:1.25}summary:after{margin-left:auto;flex-shrink:0}summary span{margin-top:3px;font-size:14px}.practice{width:100%;font-size:13px;color:#47665b}.practice em{float:right}footer{line-height:1.7}@media(max-width:360px){summary span{font-size:12px}}@media print{button,section,footer,textarea,summary:after{display:none}header,header p{color:#183d37}details{break-inside:avoid}}</style>
 <main>
 <header>
 <svg viewBox="0 0 140 110" fill="none" stroke="#f2d89d" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
 <path d="M68 78Q45 60 17 63V23Q45 20 68 38Q90 20 119 23V63Q92 60 68 78V38M10 30V71Q41 68 68 85Q94 68 126 71V30"/>
 <path d="M68 24V6M56 26L49 14M80 26L87 14M27 36Q44 36 57 45M27 46Q44 46 57 55M109 36Q92 36 79 45M109 46Q92 46 79 55"/></svg>
 <small>JUDE &nbsp; / &nbsp; 5인 · 총 25절</small>
-<h1>유다서 릴레이 암송</h1>
-<div style="font-size:14px;margin-bottom:7px">내 암송 기록 <output id="count"></output></div>
-<progress max="25" value="0" aria-label="암송한 절 수"></progress>
+<h1>유다서 릴레이<br>암송 쓰기</h1><p>종이 한 장에 순서대로 이어 써요.<br>맡은 구절을 외워서 쓴 뒤 다음 사람에게 종이를 넘겨주세요.</p>
+
 </header>
-<h2>내 순서를 눌러 암송한 절을 체크해 봐요</h2>
+<h2>이어 쓰는 순서</h2>
 <div id="list"></div>
 <button id="copy">순서표와 링크 복사</button>
 <textarea hidden readonly aria-label="복사할 순서표"></textarea>
-<footer>체크한 내용은 이 브라우저에만 저장돼요.</footer>
+<footer>각자 이름을 누르면 연습한 절을 체크할 수 있어요.<br>연습 기록은 이 브라우저에만 저장돼요.</footer>
 </main>
 <script>
 const groups=[[1,5,'인사와 믿음을 위한 권면'],[6,11,'거짓 교사들에 대한 경고'],[12,17,'거짓 교사들의 모습과 심판'],[18,23,'믿음을 지키고 서로를 돌봄'],[24,25,'하나님께 드리는 찬양']];
 const key='jude-relay-v1', checked=new Set(), copy=document.querySelector('#copy');
 try{for(const n of JSON.parse(localStorage.getItem(key)||'[]'))checked.add(n)}catch{}
-let lines=['유다서 릴레이 암송'];
-const names=['최정인','최정인','윤상진','박서영',''];
+let lines=['유다서 릴레이 암송 쓰기','종이 한 장에 맡은 구절을 외워서 쓰고 다음 사람에게 넘겨주세요.',''];
+const names=['최정인','최정인','윤상진','박서영','윤도영'];
 groups.forEach(([a,z,title],i)=>{
  const d=document.createElement('details'),range=a+'–'+z+'절';
  const label=names[i]?names[i]+' · '+range:range;
  lines.push((i+1)+'번  '+label);
- d.innerHTML='<summary><b>'+(i+1)+'번</b><div><strong>'+label+'</strong><span>'+title+'</span></div><em></em></summary><section></section>';
+ const handoff=i===4?'25절까지 쓰면 완성!':z+'절까지 쓰고 → '+(i+2)+'번 '+names[i+1]+' ('+(z+1)+'절부터)';
+ d.innerHTML='<summary><b>'+(i+1)+'번</b><div><strong>'+label+'</strong><span>'+handoff+'</span></div></summary><section><div class="practice">개인 암송 연습 · '+title+' <em></em></div></section>';
  document.querySelector('#list').append(d);
  for(let n=a;n<=z;n++){
  const btn=document.createElement('button');btn.value=n;btn.textContent=n+'절';
@@ -48,8 +48,7 @@ function refresh(){
  d.classList.toggle('done',total===buttons.length);
  d.querySelector('em').textContent=total===buttons.length?'완료':total+' / '+buttons.length;
  });
- document.querySelector('progress').value=checked.size;
- document.querySelector('#count').textContent=checked.size+' / 25절';
+
 }
 refresh();
 copy.onclick=async()=>{
