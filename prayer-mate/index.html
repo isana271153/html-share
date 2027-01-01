@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8f7fc">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://script.google.com https://script.googleusercontent.com; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>기도 메이트</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#29263e;--sub:#706d83;--violet:#6548ac;--line:#e7e4ef;--tint:#f0ebfc;--shadow:0 4px 16px #41307106}
+body{margin:0;background:#f8f7fc;color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.03em;word-break:keep-all;overflow-wrap:anywhere}
+button,textarea,input{font:inherit;color:inherit;letter-spacing:inherit}
+button,summary{cursor:pointer;touch-action:manipulation}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:none;background:transparent;padding:0;min-height:40px;border-radius:12px;font-size:14px;font-weight:650}
+button:hover,summary:hover{color:var(--violet);filter:brightness(.96)}
+textarea:disabled{opacity:.8}button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid #9379d5;outline-offset:2px}
+svg{display:block;flex-shrink:0}
+.i{width:19px;height:19px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.35;letter-spacing:-.045em}
+[hidden]{display:none!important}
+.wrap{width:min(940px,100% - 48px);margin:auto}
+header{display:flex;align-items:center;gap:18px;height:86px}
+.brand{font-size:22px;letter-spacing:-.065em;font-weight:800;margin-right:auto;gap:10px}
+nav{display:flex;gap:5px}
+nav button{color:var(--sub);padding:0 16px;font-size:15px}
+nav button[aria-pressed=true]{color:var(--violet);background:#ece6fa}
+.icon{width:40px}
+#settings{border:1px solid var(--line);background:white;color:#58536f}
+#banner{position:relative;isolation:isolate;overflow:hidden;border-radius:25px;background:linear-gradient(103deg,#ede8ff 5%,#e4dffc 51%,#ffdcbc);padding:23px 32px 26px}
+#scene{position:absolute;height:100%;width:73%;bottom:0;right:0;z-index:-2}
+#banner:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#ece7ff 8%,#ece7ffec 27%,#ece7ff00 59%);z-index:-1}
+.row{display:flex;align-items:center;gap:9px}
+.between{justify-content:space-between}
+.weeks{display:inline-flex;align-items:center;gap:1px;margin-left:-9px;color:#574586}
+.weeks b{font-size:16px;min-width:60px;text-align:center}
+.weeks button{min-height:36px;width:36px}
+.weeks button:hover{background:#ffffff75}
+#jump{margin-left:9px;width:auto;padding:0 10px;background:#ffffffa6;font-size:13px;border-radius:20px;min-height:29px}
+h1{font-size:34px;margin:5px 0 19px;color:#30254c;font-weight:800}
+#days{display:flex;align-items:center;gap:8px}
+#days button{background:#ffffffb5;color:#514665;border:1px solid #ffffff6e;padding:0 15px;position:relative}
+#days button[aria-pressed=true]{background:#6449a9;color:white;border-color:transparent;box-shadow:0 4px 9px #52399c26}
+#days .i{width:15px;height:15px}
+#days span{font-size:14px;font-weight:600;color:#665782;margin-left:4px}
+.section{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:27px 0 15px}
+h2{font-size:21px}
+.light{background:white;color:#605084;border:1px solid var(--line);padding:0 14px;box-shadow:var(--shadow)}
+#copy .i{width:16px;height:16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card,details,.entry,.empty{background:white;border-radius:20px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.card{padding:21px 23px 17px;display:flex;flex-direction:column;--accent:var(--violet);--bg:var(--tint)}
+.card+.card{--accent:#a4542b;--bg:#fff0e4}
+h3{font-size:18px}
+.badge{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--bg)}
+.card .row{gap:11px}
+.previous{font-weight:500;color:var(--sub);min-height:36px;margin-left:auto;font-size:14px}
+textarea,input{display:block;width:100%;min-width:0;background:#faf9fc;border:1px solid var(--line);border-radius:12px;padding:13px 15px;line-height:1.65;resize:vertical;letter-spacing:-.025em;font-size:16px}
+textarea::placeholder,input::placeholder{color:#888599}
+.card textarea{margin:16px 0 14px;min-height:125px;flex:auto;resize:none;overflow:hidden}
+.done{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;color:#625e74;font-size:15px;font-weight:600;position:relative}
+.done input{position:absolute;opacity:0;width:24px;height:24px;cursor:pointer;margin:0;padding:0}
+.box{display:grid;place-items:center;border:1.6px solid #cbc7d8;border-radius:8px;width:24px;height:24px;color:transparent}
+.done input:focus-visible+.box{outline:3px solid #9379d5;outline-offset:2px}
+.done input:checked+.box{background:var(--accent);border-color:transparent;color:white}
+.done:has(:checked){color:var(--accent)}
+.done small{margin-left:auto;font-size:13px;color:var(--sub);font-weight:400}
+details{margin-top:18px}
+summary{display:flex;align-items:center;gap:10px;list-style:none;font-size:16px;font-weight:700;padding:19px 23px}
+summary::-webkit-details-marker{display:none}
+summary .i:first-child{color:var(--violet);width:21px;height:21px}
+summary .i:last-child{margin-left:auto;color:var(--sub)}
+details[open] summary .i:last-child{transform:rotate(180deg)}
+details>div{padding:0 22px 22px}
+footer{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:7px 14px;margin:19px 0 35px;color:var(--sub);font-size:14px}
+footer button{color:var(--violet)}
+#storage{display:flex;align-items:center;gap:6px}
+#storage .i{width:16px;height:16px}
+#warning{color:#913f26;background:#fff0e6;padding:12px;margin-bottom:14px;border-radius:10px;font-size:14px}
+dialog{border:0;border-radius:22px;padding:24px;box-shadow:0 20px 65px #23184926;width:min(440px,100% - 28px);max-height:88dvh;color:var(--ink)}
+dialog::backdrop{background:#29204360}
+dialog h3{margin:18px 0 10px;font-size:16px}
+dialog p,.empty p{color:var(--sub);line-height:1.7;margin:10px 0;font-size:14px}
+dialog .row input{padding:9px 10px}
+dialog button:not(.icon){width:100%;margin:5px 0;min-height:46px}
+.primary,.primary:hover{background:var(--violet);color:white}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+#toast{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:92%;background:#332d48;color:white;border-radius:14px;padding:13px 18px;font-size:14px;z-index:3;text-align:center}
+#history .section{margin-top:12px}
+#history input{background:white}
+#list h3{margin:24px 0 12px;color:var(--violet)}
+.entry{padding:20px 22px;margin-bottom:12px}
+.entry b{font-size:18px}
+.entry p{white-space:pre-wrap;margin:6px 0 0;line-height:1.65}
+.entry strong{display:block;font-size:14px;color:var(--sub);margin-top:13px}
+.entry .row{border-bottom:1px solid var(--line);padding-bottom:8px}
+.entry button{color:var(--violet);padding:0 9px}
+.empty{margin-top:16px;text-align:center;padding:40px 16px}
+@media(max-width:700px){
+.wrap{width:calc(100% - 32px)}
+header{height:68px;gap:8px}
+.brand{font-size:18px;gap:6px}
+.brand svg{width:29px}
+nav{gap:0}nav button{padding:0 10px;font-size:14px;min-height:37px}
+#settings{width:36px;min-height:36px}
+#banner{padding:14px 18px 18px;border-radius:20px}
+#scene{width:105%;height:100%;right:-6%}
+#banner:before{background:linear-gradient(90deg,#ece7ff 2%,#ece7ffdc 21%,#ece7ff00 70%)}
+h1{font-size:26px;margin:3px 0 21px}
+#days{gap:6px}
+#days button{padding:0 9px;min-height:38px;font-size:14px;background:#fffffff0;flex:1;max-width:82px;gap:3px}
+#days button:only-of-type{flex:none;padding:0 13px;max-width:none}
+#days button .i{width:13px}
+.grid{grid-template-columns:1fr;gap:12px}
+.section{margin:19px 0 12px}h2{font-size:19px}
+.light{padding:0 10px;min-height:38px}
+.card{padding:15px 16px 10px;border-radius:17px}
+.badge{width:34px;height:34px}
+.card .row{gap:9px}
+h3{font-size:17px}
+.card textarea{min-height:89px;margin:12px 0 6px;padding:11px 12px}
+details{margin-top:12px;border-radius:17px}
+summary{padding:17px}
+details>div{padding:0 16px 16px}
+footer{margin-top:14px;font-size:13px;gap:6px 10px}
+}
+@media(max-width:380px){
+.wrap{width:calc(100% - 22px)}header{gap:4px}.brand{font-size:16px}.brand svg{width:25px}nav button{padding:0 7px;font-size:13px}
+#banner{padding-left:13px;padding-right:13px}#days button{font-size:13px;padding:0 4px}
+#days span{font-size:13px}#copy{font-size:13px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="gear" viewBox="0 0 24 24"><path d="m10 2-.6 2.4-2.3 1.3-2.4-.6-2.1 3.7 1.8 1.8v2.8l-1.8 1.8 2.1 3.7 2.4-.6 2.3 1.3L10 22h4l.6-2.4 2.3-1.3 2.4.6 2.1-3.7-1.8-1.8v-2.8l1.8-1.8-2.1-3.7-2.4.6-2.3-1.3L14 2z"/><circle cx="12" cy="12" r="3.5"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.4 4.4L19 6.8" stroke-width="2.5"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+</defs></svg>
+<div class="wrap">
+<header>
+<button class="brand" id="home"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><path d="M2 13Q11 12 19 20V36Q11 29 2 30Z" fill="#9476d2"/><path d="M38 13Q29 12 21 20V36Q29 29 38 30Z" fill="#6343a8"/><path d="M20 3V15M15.5 7.5H24.5" stroke="#6343a8" stroke-linecap="round" stroke-width="3.2"/></svg>기도 메이트</button>
+<nav aria-label="화면 선택"><button id="journal" aria-pressed="true">기록하기</button><button id="archive" aria-pressed="false">모아보기</button></nav>
+<button class="icon" id="settings" aria-label="설정 및 백업"><svg class="i"><use href="#gear"/></svg></button>
+</header>
+<p id="warning" role="alert" hidden></p>
+<main id="write">
+<section id="banner" aria-label="기도 일정">
+<svg id="scene" viewBox="0 0 680 205" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x2="0.2" y2="1"><stop stop-color="#c7c5f7"/><stop offset=".65" stop-color="#ffe1d6"/><stop offset="1" stop-color="#fff3c5"/></linearGradient>
+<linearGradient id="hill" x2="0.7" y2="1"><stop stop-color="#ada1df"/><stop offset="1" stop-color="#7467ac"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#fff8c7"/><stop offset="1" stop-color="#ffedc7" stop-opacity="0"/></radialGradient>
+<g id="tree"><path d="M0 0V-19" stroke="#534979" stroke-width="2"/><path d="M0-70C-6-68-20-6 0-8Q16-8 0-70" fill="#6b639f"/><path d="M0-70Q-20-10 0-8" fill="#9285c0"/></g>
+<g id="fl"><path d="M0 0Q0-7-4-13M0-3L5-9" stroke="#b8b0e0" fill="none"/><circle cx="-4" cy="-13" r="2.2" fill="#ffe6c0"/><circle cx="5" cy="-9" r="1.6" fill="#fee9f6"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0h680v205H0z"/>
+<circle cx="354" cy="108" r="117" fill="url(#glow)"/><circle cx="354" cy="108" r="37" fill="#fff9df"/>
+<path fill="#fff4f1" opacity=".66" d="M102 64q15-9 35-8q29-31 57-1q19-6 40 8ZM522 62q14-10 48-10q24-23 40-10q32-35 79 18ZM249 102q22-9 33-6q24-17 46 5Z"/>
+<path d="M390 46q7-3 13 3q2-8 12-9m-56 24q6-3 10 2q3-6 8-7m43 3q4-1 8 3q2-6 8-6" fill="none" stroke="#746594" stroke-width="2" stroke-linecap="round"/>
+<path fill="#c2b0db" d="M0 110Q114 48 278 123T491 109T700 86V210H0"/>
+<path fill="#ada2d6" d="M0 122Q114 87 262 142T472 131T695 95V211H0"/>
+<path fill="#988cc8" d="M0 158Q100 76 246 132Q376 181 528 141L680 120V210H0"/>
+<use href="#tree" transform="translate(447 152) scale(.82)"/><use href="#tree" transform="translate(429 151) scale(.53)"/><use href="#tree" transform="translate(600 146) scale(1.17)"/><use href="#tree" transform="translate(621 150) scale(.87)"/>
+<g transform="translate(467 42)">
+<path d="M4 109V63L33 38L64 61V112Z" fill="#fff8e8"/><path d="M61 62H116V110H61Z" fill="#e6cccf"/>
+<path d="M-3 64L32 31H86L123 65H60L32 40L5 65Z" fill="#65568d"/><path d="M32 31H86L123 65H64Z" fill="#8875ac"/>
+<path d="M21 47V18H44V48L32 38Z" fill="#fff6df"/><path fill="#e2c9cc" d="M39 19H46V46L39 42Z"/>
+<path d="M17 21L32-3L49 21Z" fill="#625289"/><path d="M32-12V1M27-8H37" stroke="#554676" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M27 33V27a4 4 0 0 1 8 0V33ZM22 108V89a10 10 0 0 1 20 0v19Z" fill="#8e7097"/>
+<circle cx="32" cy="62" r="7" fill="#e6ad87"/><path stroke="#fff4de" stroke-width="2" d="M32 55v14m-7-7h14"/>
+<path d="M75 92V78a4 4 0 0 1 8 0v14Zm20 0V78a4 4 0 0 1 8 0v14Z" fill="#967ea4"/>
+</g>
+<path d="M0 190Q205 205 362 162Q524 118 708 158V212H0" fill="url(#hill)"/>
+<path d="M495 146Q418 162 500 170T539 210H442Q538 181 475 175T495 146" fill="#edcdd6"/>
+<path d="M0 161Q195 135 455 209H0" fill="#8176b7"/>
+<path d="M535 211Q654 155 694 163V210" fill="#615790"/>
+<use href="#tree" transform="translate(662 174) scale(1.45)"/><use href="#tree" transform="translate(640 182) scale(.9)"/>
+<use href="#fl" x="590" y="199"/><use href="#fl" x="630" y="185"/><use href="#fl" x="612" y="194"/><use href="#fl" x="657" y="196"/><use href="#fl" x="680" y="184"/><use href="#fl" x="319" y="194"/><use href="#fl" x="353" y="198"/><use href="#fl" x="373" y="204"/>
+</svg>
+<div class="weeks"><button id="prev" aria-label="이전 주"><svg class="i" style="transform:rotate(90deg)"><use href="#down"/></svg></button><b id="week"></b><button id="next" aria-label="다음 주"><svg class="i" style="transform:rotate(-90deg)"><use href="#down"/></svg></button><button id="jump" hidden>이번 주</button></div>
+<h1 id="date"></h1><div id="days"></div>
+</section>
+<div class="section"><h2>기도제목</h2><button class="light" id="copy"><svg class="i" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5q0-2-3-2H6Q3 3 3 6v6q0 3 2 3"/></svg>인증 문구 복사</button></div>
+<div class="grid" id="cards"></div>
+<details id="thanks"><summary><svg class="i" viewBox="0 0 24 24"><path d="M12 21C-7 10 5-2 12 7C19-2 31 10 12 21Z"/></svg>기도 응답과 감사<svg class="i"><use href="#down"/></svg></summary><div><textarea id="e" maxlength="1450" rows="3" aria-label="기도 응답과 감사" placeholder="응답받은 기도나 감사한 일을 남겨 보세요."></textarea></div></details>
+</main>
+<main id="history" hidden><div class="section"><h2>기록 모아보기</h2><button id="export" class="light">옵시디언으로 저장</button></div><input id="search" type="search" aria-label="기록 검색" placeholder="이름, 기도제목, 감사 내용 검색"><div id="list"></div></main>
+<footer><span id="storage" role="status">연결 확인 중</span><button id="refresh">새로고침</button><button id="share">초대 링크 복사</button></footer>
+</div>
+<dialog id="options"><div class="row between"><h2>공유와 백업</h2><button class="icon" aria-label="닫기" id="closeBtn"><svg class="i"><use href="#close"/></svg></button></div>
+<h3>윤상진(조장) · 서석제</h3>
+<p>월·수·금·토, 자정 전에 서로를 위해 기도하고 카톡으로 “기도했습니다”를 보내요. 각자 이름 아래에 본인이 기도했는지 체크해 주세요.</p>
+<p id="about"></p>
+<button id="invite" class="primary">초대 링크 복사</button>
+<hr>
+<h3>옵시디언으로 가져가기</h3>
+<p>마크다운 파일을 옵시디언 보관함에 넣으면 바로 읽을 수 있어요. 내보낸 파일은 암호화되지 않으니 개인 폴더에 보관해 주세요.</p>
+<button id="thisWeek" class="light">선택한 주 저장 (.md)</button>
+<button id="all" class="light">기록 전체 저장 (.md)</button>
+</dialog>
+<dialog id="conf"><h2>같은 항목을 함께 수정했어요</h2><p id="confLabel"></p><h3>이 기기의 기록</h3><p id="mine" style="white-space:pre-wrap"></p><h3>먼저 저장된 기록</h3><p id="theirs" style="white-space:pre-wrap"></p><button class="primary" id="combine">둘 다 남기기</button><button class="light" id="keep">이 기기의 기록으로 저장</button><button class="light" id="other">먼저 저장된 기록 유지</button></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), names=['윤상진(조장)','서석제'];
+const endpoint='https://script.google.com/macros/s/AKfycbxh1NuGRzSa1t86F1x6wkEEjikBCus3mllAnF7g2ANakDWUad0QvvOVQffohpErcX2HkA/exec';
+const check='<svg class="i"><use href="#check"/></svg>';
+const badges=['<path d="M16 26V15" stroke="#6744a7" stroke-width="2"/><path fill="#7957ba" d="M16 19Q4 19 5 8Q16 8 16 19"/><path fill="#a287df" d="M16 16Q16 5 28 5Q28 16 16 16"/>','<g fill="#ee965c"><ellipse cx="16" cy="16" rx="5" ry="13"/><ellipse cx="16" cy="16" rx="5" ry="13" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="5" ry="13" transform="rotate(-60 16 16)"/></g><circle cx="16" cy="16" r="4" fill="#fff4cd"/>'];
+const fields=['a','b','c','d','e'], topics=['a','b'], checks=['c','d'];
+names.forEach((name,i)=>{
+ $('cards').insertAdjacentHTML('beforeend','<section class="card"><div class="row"><div class="badge"><svg width="27" height="27" viewBox="0 0 32 32" aria-hidden="true">'+badges[i]+'</svg></div><h3>'+name+'</h3><button class="previous" id="old'+i+'" hidden>지난 제목 불러오기</button></div><textarea rows="2" maxlength="1450" id="'+topics[i]+'" aria-label="'+name+' 기도제목" placeholder="카톡에서 나눈 기도제목을 붙여 넣으세요."></textarea><label class="done"><input type="checkbox" id="'+checks[i]+'" aria-label="'+name+' 기도 인증"><span class="box">'+check+'</span>기도했습니다<small id="stamp'+i+'"></small></label></section>');
+});
+const iso=d=>new Date(d).toISOString().slice(0,10), day=86400000, base=Date.UTC(2027,0,4);
+const kst=()=>new Date(Date.now()+9*3600000).toISOString(), today=()=>kst().slice(0,10);
+const weekOf=d=>Math.max(0,Math.min(52,Math.floor((Date.parse(d)-base)/(7*day))+1));
+const dates=w=>w?[0,2,4,5].map(i=>iso(base+(7*(w-1)+i)*day)).filter(d=>d.startsWith('2027')):['2027-01-02'];
+const weekday=d=>'일월화수목금토'[new Date(d).getUTCDay()];
+const closest=()=>{let days=dates(weekOf(today()));return days.find(d=>d>=today())||days.at(-1)};
+const title=d=>+d.slice(5,7)+'월 '+ +d.slice(8)+'일 '+weekday(d)+'요일';
+let date=closest(), cache={}, versions={}, pending={}, rev='', busy=false, timer, notifyTimer, conflicts=[],ready=false,connected=false;
+const value=(d,f)=>cache[d+'-'+f]||'';
+const stored=()=>[...new Set(Object.keys(cache).filter(id=>cache[id].trim()).map(id=>id.slice(0,10)))].sort();
+function say(s){$('toast').textContent=s;$('toast').hidden=false;clearTimeout(notifyTimer);notifyTimer=setTimeout(()=>$('toast').hidden=true,2900)}
+function warn(s=''){$('warning').textContent=s;$('warning').hidden=!s}
+function status(s){$('storage').textContent=s}
+function el(tag,t){let e=document.createElement(tag);e.textContent=t;return e}
+function resize(e){if(e.offsetWidth){e.style.height='auto';e.style.height=(e.scrollHeight+3)+'px'}}
+function calendar(){
+ const w=weekOf(date);
+ $('week').textContent=w+'주차';$('prev').disabled=!w;$('next').disabled=w>=52;$('jump').hidden=date===closest();
+ $('date').textContent=title(date);$('days').replaceChildren();
+ for(let d of dates(w)){
+   let b=el('button',weekday(d)+' '+ +d.slice(8));b.setAttribute('aria-pressed',d===date);b.setAttribute('aria-label',title(d));
+   if(checks.every(f=>value(d,f)))b.insertAdjacentHTML('beforeend',check);
+   b.onclick=()=>openDay(d);$('days').append(b);
+ }
+ if(!w)$('days').append(el('span','첫 기도'));
+}
+function displayStamp(s,d){return s?(s.slice(0,10)===d?'':+s.slice(5,7)+'/'+ +s.slice(8,10)+' ')+s.slice(11,16)+' 체크':''}
+function prior(f){return stored().reverse().find(d=>d<date&&value(d,f).trim())}
+function paint(){
+ calendar();
+ for(let f of fields){
+   let input=$(f),v=value(date,f);
+   input.disabled=!ready;
+   if(checks.includes(f)){input.checked=!!v;$('stamp'+checks.indexOf(f)).textContent=displayStamp(v,date)}
+   else{if(input.value!==v)input.value=v;resize(input)}
+ }
+ topics.forEach((f,i)=>$('old'+i).hidden=!ready||!!value(date,f)||!prior(f));
+ if(value(date,'e'))$('thanks').open=true;
+ if(!$('history').hidden)renderList();
+}
+function openDay(d){date=d;$('thanks').open=!!value(date,'e');view(false)}
+function view(archive){
+ $('write').hidden=archive;$('history').hidden=!archive;
+ $('archive').setAttribute('aria-pressed',archive);$('journal').setAttribute('aria-pressed',!archive);
+ if(archive)renderList();else paint();
+}
+function renderList(){
+ const q=$('search').value.trim().toLowerCase(),list=$('list');list.replaceChildren();let last=-1;
+ for(const d of stored().reverse()){
+   let matches=fields.map(f=>value(d,f)).concat(d,title(d),...names.filter((n,i)=>value(d,topics[i])||value(d,checks[i]))).join(' ').toLowerCase();
+   if(!matches.includes(q))continue;
+   let w=weekOf(d);
+   if(w!==last){list.append(el('h3',w+'주차'));last=w}
+   const box=el('article',''),line=el('div',''),btn=el('button','기록 열기');
+   box.className='entry';line.className='row between';btn.onclick=()=>{openDay(d);window.scrollTo(0,0)};
+   line.append(el('b',title(d)),btn);box.append(line);
+   names.forEach((n,i)=>{
+    let t=value(d,checks[i]);box.append(el('strong',n+'  ·  '+(t?'기도 완료  '+displayStamp(t,d):'미인증')),el('p',value(d,topics[i])||'—'));
+   });
+   if(value(d,'e'))box.append(el('strong','기도 응답과 감사'),el('p',value(d,'e')));
+   list.append(box)
+ }
+ if(last<0){const e=el('div','');e.className='empty';e.append(el('b',q?'검색 결과가 없어요.':'아직 기록이 없어요.'),el('p',q?'다른 단어로 검색해 보세요.':'기도제목과 인증을 남기면 날짜별로 모여요.'));list.append(e)}
+}
+const hash=location.hash.slice(1), valid=/^[0-9a-f]{64}$/.test(hash);
+const enc=new TextEncoder(),dec=new TextDecoder(),bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const b64=a=>btoa(String.fromCharCode(...a));
+const sha=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(s))),b=>b.toString(16).padStart(2,'0')).join('');
+let aes,auth, prefix, draftOK=true, serial=0;
+async function encrypt(id,v){
+ const iv=crypto.getRandomValues(new Uint8Array(12));
+ const data=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:enc.encode(id)},aes,enc.encode(v));
+ return b64([...iv,...new Uint8Array(data)]);
+}
+async function decrypt(id,s){
+ const raw=bytes(s);
+ return dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12),additionalData:enc.encode(id)},aes,raw.slice(12)));
+}
+function draft(id,obj){
+ try{if(obj)localStorage.setItem(prefix+id,JSON.stringify(obj));else localStorage.removeItem(prefix+id)}
+ catch{draftOK=false}
+}
+async function init(){
+ paint();$('share').hidden=$('invite').hidden=$('refresh').hidden=!valid;
+ $('about').textContent='초대 링크가 있는 사람은 누구나 두 사람의 기록을 읽고 수정할 수 있어요. 링크는 두 사람만 보관하세요. 내용은 브라우저에서 암호화한 뒤 Google Apps Script에 저장해요. 전송 대기 중인 내용은 이 기기에 임시 저장돼요.';
+ if(!valid){status('초대 링크 필요');warn('두 사람의 카톡에 보관한 초대 링크 전체를 열어 주세요. 공개 주소에서는 기록을 볼 수 없어요.');return}
+ try{
+  auth=await sha('auth:'+hash);
+  aes=await crypto.subtle.importKey('raw',Uint8Array.from(hash.match(/../g),x=>parseInt(x,16)),'AES-GCM',false,['encrypt','decrypt']);
+  prefix='pm27.'+(await sha('draft:'+hash)).slice(0,20)+'.';
+  let ids=[];
+  try{ids=Object.keys(localStorage).filter(k=>k.startsWith(prefix))}catch{draftOK=false}
+  for(let k of ids){
+    let id=k.slice(prefix.length),obj=JSON.parse(localStorage.getItem(k));
+    if(!/^2027-\d\d-\d\d-[abcde]$/.test(id))continue;
+    cache[id]=await decrypt(id,obj.value);pending[id]=obj;
+  }
+  sync()
+ }catch{status('불러오기 실패');warn('암호화 기능이나 임시 기록을 확인할 수 없어요. 최신 Chrome 또는 Safari에서 초대 링크를 열어 주세요.')}
+}
+function queue(ms=800){clearTimeout(timer);timer=setTimeout(sync,ms)}
+async function edit(id,v){
+ cache[id]=v;
+ const item={base:pending[id]?.base??versions[id]??'',seq:++serial};
+ pending[id]=item;status('저장 중…');clearTimeout(timer);
+ try{
+  let cipher=await encrypt(id,v);
+  if(pending[id]!==item)return;
+  item.value=cipher;draft(id,item);
+  if(!draftOK)warn('임시 저장이 불가능해요. 동기화 완료를 확인한 뒤 닫아 주세요.');
+  queue()
+ }catch{warn('저장하지 못했어요. 내용을 따로 복사해 주세요.');status('저장 실패')}
+}
+const dirty=()=>Object.keys(pending).length>0;
+async function sync(){
+ if(!valid||!aes||busy||conflicts.length)return;
+ busy=true;clearTimeout(timer);
+ const sent=Object.fromEntries(Object.entries(pending).filter(([,p])=>p.value).slice(0,6));
+ if(!ready)status('기록 불러오는 중…');
+ else if(Object.keys(sent).length)status('저장 중…');
+ let ctrl=new AbortController(),deadline=setTimeout(()=>ctrl.abort(),22000);
+ try{
+   const response=await fetch(endpoint,{method:'POST',body:JSON.stringify({auth,rev,changes:sent}),credentials:'omit',referrerPolicy:'no-referrer',signal:ctrl.signal,cache:'no-store',keepalive:true});
+   const result=await response.json();
+   if(result.error==='auth'){ready=false;paint();status('접근 불가');warn('초대 링크를 확인해 주세요. 두 사람이 보관한 주소 전체가 필요해요.');return}
+   if(result.error)throw new Error(result.error);
+   if(!result.same){
+    const updates=[];
+    for(const [id,s] of Object.entries(result.data)){
+      if(id==='rev')continue;
+      const obj=JSON.parse(s);
+      if(versions[id]===obj.v&&!sent[id])continue;
+      updates.push([id,obj,await decrypt(id,obj.value)])
+    }
+    for(const [id,obj,v] of updates){
+      versions[id]=obj.v;
+      if(sent[id]&&pending[id]){
+        if(result.conflict.includes(id)&&cache[id]!==v){
+          conflicts.push({id,v});continue;
+        }
+        if(pending[id]===sent[id]||cache[id]===v){delete pending[id];draft(id,null)}
+        else{pending[id].base=obj.v;if(pending[id].value)draft(id,pending[id])}
+      }
+      if(!pending[id])cache[id]=v;
+    }
+    rev=result.data.rev||'';
+    const first=!ready;ready=true;
+    if(first||updates.length)paint()
+   }
+   connected=true;warn();status(dirty()?'저장 중…':'동기화 완료');
+   if(conflicts.length){resolveNext();return}
+   if(!document.hidden||dirty())queue(dirty()?300:25000);
+ }catch(e){
+   connected=false;
+   const full=e.message==='full'||e.message==='size';
+   status(full?'저장 용량 확인 필요':dirty()?'전송 대기 중':'연결 대기 중');
+   warn(full?'저장 가능한 용량을 초과했어요. 기록을 내보낸 뒤 내용을 줄여 주세요.':(dirty()&&draftOK?'이 기기에 임시 저장했어요. ':'')+'연결을 확인해 주세요. 자동으로 다시 시도할게요.');
+   queue(full?60000:12000)
+ }finally{clearTimeout(deadline);busy=false}
+}
+function resolveNext(){
+ if(!conflicts.length){queue(50);return}
+ let {id,v}=conflicts[0],d=id.slice(0,10),f=id.slice(-1),isCheck=checks.includes(f);
+ const fmt=s=>isCheck?displayStamp(s,d)||'미인증':s||'(빈칸)';
+ $('confLabel').textContent=title(d)+' · '+['윤상진 기도제목','서석제 기도제목','윤상진 인증','서석제 인증','기도 응답과 감사'][fields.indexOf(f)];
+ $('mine').textContent=fmt(cache[id]);$('theirs').textContent=fmt(v);
+ $('combine').hidden=isCheck||!v||!cache[id]||cache[id].length+v.length>1448;
+ status('수정 내용 확인 필요');$('conf').showModal();
+ function choose(use){
+   $('conf').close();conflicts.shift();delete pending[id];draft(id,null);
+   if(use==='other')cache[id]=v;
+   else edit(id,use==='keep'?cache[id]:v+'\n\n'+cache[id]);
+   paint();resolveNext()
+ }
+ for(let k of ['other','keep','combine'])$(k).onclick=()=>choose(k)
+}
+$('conf').oncancel=e=>e.preventDefault();
+for(let f of fields){
+ let box=$(f);
+ box.oninput=()=>{
+    const flag=checks.includes(f);
+    const v=flag?(box.checked?kst():''):box.value;
+    edit(date+'-'+f,v);
+    if(flag){$('stamp'+checks.indexOf(f)).textContent=displayStamp(v,date);calendar()}
+    else{resize(box);if(f!=='e')$('old'+topics.indexOf(f)).hidden=!!v||!prior(f)}
+ };
+ box.onblur=()=>{if(dirty())queue(80)}
+}
+topics.forEach((f,i)=>$('old'+i).onclick=()=>{let d=prior(f);if(d&&!$(f).value){$(f).value=value(d,f);$(f).oninput();$(f).focus()}});
+$('prev').onclick=()=>openDay(dates(weekOf(date)-1)[0]);
+$('next').onclick=()=>openDay(dates(weekOf(date)+1)[0]);
+$('jump').onclick=$('home').onclick=()=>openDay(closest());
+$('journal').onclick=()=>view(false);$('archive').onclick=()=>view(true);
+$('search').oninput=renderList;
+$('refresh').onclick=()=>{if(!busy){status('연결 확인 중…');sync()}};
+$('settings').onclick=()=>{$('thisWeek').textContent=weekOf(date)+'주차 저장 (.md)';$('options').showModal()};
+$('closeBtn').onclick=()=>$('options').close();
+async function copy(s,done){
+ try{await navigator.clipboard.writeText(s);say(done)}catch{prompt('아래 내용을 직접 복사해 주세요.',s)}
+}
+$('copy').onclick=()=>copy('기도했습니다','“기도했습니다”를 복사했어요.');
+$('invite').onclick=$('share').onclick=()=>{$('options').close();if(ready)copy(location.origin+location.pathname+'#'+hash,'초대 링크를 복사했어요. 두 사람만 보관하세요.');else say('연결을 먼저 확인해 주세요.')};
+function markdown(one){
+ $('options').close();
+ let days=stored().filter(d=>!one||weekOf(date)===weekOf(d));
+ if(!days.length){say('저장할 기록이 없어요.');return}
+ let out=['# 기도 메이트',''],last=-1;
+ for(let d of days){
+   let w=weekOf(d);
+   if(w!==last){last=w;out.push('## '+w+'주차','')}
+   out.push('### '+d+' ('+weekday(d)+')','');
+   names.forEach((n,i)=>{
+     let s=value(d,checks[i]);out.push('#### '+n,'',value(d,topics[i])||'—','','- ['+(s?'x':' ')+'] 기도했습니다 '+displayStamp(s,d),'')
+   });
+   if(value(d,'e'))out.push('#### 기도 응답과 감사','',value(d,'e'),'')
+ }
+ const a=el('a','');a.href=URL.createObjectURL(new Blob([out.join('\n')],{type:'text/markdown;charset=utf-8'}));
+ a.download='기도메이트-'+(one?weekOf(date)+'주차':'전체')+'-'+today()+'.md';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+$('all').onclick=$('export').onclick=()=>markdown(false);$('thisWeek').onclick=()=>markdown(true);
+window.addEventListener('resize',()=>topics.forEach(f=>resize($(f))));
+window.addEventListener('online',()=>queue(100));
+window.addEventListener('beforeunload',e=>{if(dirty()){e.preventDefault();e.returnValue=''}});
+window.addEventListener('hashchange',()=>location.reload());
+document.addEventListener('visibilitychange',()=>{if(!document.hidden||dirty())sync();else clearTimeout(timer)});
+init();
+</script>
+</body>
+</html>
