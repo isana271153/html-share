@@ -50,6 +50,28 @@ h1{font-size:34px;margin:5px 0 19px;color:#30254c;font-weight:800}
 h2{font-size:21px}
 .light{background:white;color:#605084;border:1px solid var(--line);padding:0 14px;box-shadow:var(--shadow)}
 #copy .i{width:16px;height:16px}
+.actions{display:flex;align-items:center;gap:8px}
+#community{padding:0 15px;background:var(--violet);color:white}
+#community .i{width:17px;height:17px}
+#communityBox{padding:22px}
+#communityBox label{display:flex;align-items:center;gap:10px;min-height:42px;cursor:pointer;font-weight:600;font-size:15px}
+#communityBox input[type=checkbox]{width:20px;height:20px;accent-color:var(--violet);padding:0;margin:0;flex-shrink:0}
+#communityBox label:has(:disabled){color:var(--sub);cursor:default}
+#communityBox small{font-weight:400;color:var(--sub);font-size:13px}
+#who{display:flex;flex-wrap:wrap;gap:0 20px;padding:2px 14px;margin:0 0 6px 25px;background:#f6f3fc;border-radius:12px}
+#who label{font-size:14px}
+#communityBox .optionList{margin:10px 0 8px;padding:7px 0;border-block:1px solid var(--line)}
+#message{min-height:80px;max-height:32dvh;overflow-y:auto;margin-bottom:12px;padding:12px;line-height:1.55}
+#communityBox p{margin:4px 0 10px}
+#communityBox #sendCopy{margin-bottom:0}
+@media(max-width:500px){
+ .actions{gap:6px}.actions #copy,#community{font-size:14px;padding:0 11px;gap:5px}
+ #communityBox{padding:17px}#who{margin-left:12px}
+}
+@media(max-width:360px){
+ .actions #copy,#community{padding:0 9px;font-size:13px}
+ .actions #copy .i{display:none}
+}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .card,details,.entry,.empty{background:white;border-radius:20px;border:1px solid var(--line);box-shadow:var(--shadow)}
 .card{padding:21px 23px 17px;display:flex;flex-direction:column;--accent:var(--violet);--bg:var(--tint)}
@@ -185,13 +207,30 @@ footer{margin-top:14px;font-size:13px;gap:6px 10px}
 <div class="weeks"><button id="prev" aria-label="이전 주"><svg class="i" style="transform:rotate(90deg)"><use href="#down"/></svg></button><b id="week"></b><button id="next" aria-label="다음 주"><svg class="i" style="transform:rotate(-90deg)"><use href="#down"/></svg></button><button id="jump" hidden>이번 주</button></div>
 <h1 id="date"></h1><div id="days"></div>
 </section>
-<div class="section"><h2>기도제목</h2><button class="light" id="copy"><svg class="i" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5q0-2-3-2H6Q3 3 3 6v6q0 3 2 3"/></svg>인증 문구 복사</button></div>
+<div class="section"><h2>기도제목</h2><div class="actions"><button class="light" id="copy"><svg class="i" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5q0-2-3-2H6Q3 3 3 6v6q0 3 2 3"/></svg>개인 인증 복사</button><button id="community" aria-haspopup="dialog"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 10.5 7-4m-7 7 7 4"/></svg>공유하기</button></div></div>
 <div class="grid" id="cards"></div>
 <details id="thanks"><summary><svg class="i" viewBox="0 0 24 24"><path d="M12 21C-7 10 5-2 12 7C19-2 31 10 12 21Z"/></svg>기도 응답과 감사<svg class="i"><use href="#down"/></svg></summary><div><textarea id="e" maxlength="1450" rows="3" aria-label="기도 응답과 감사" placeholder="응답받은 기도나 감사한 일을 남겨 보세요."></textarea></div></details>
 </main>
 <main id="history" hidden><div class="section"><h2>기록 모아보기</h2><button id="export" class="light">옵시디언으로 저장</button></div><input id="search" type="search" aria-label="기록 검색" placeholder="이름, 기도제목, 감사 내용 검색"><div id="list"></div></main>
-<footer><span id="storage" role="status">연결 확인 중</span><button id="refresh">새로고침</button><button id="share">초대 링크 복사</button></footer>
+<footer><span id="storage" role="status">연결 확인 중</span><button id="refresh">새로고침</button></footer>
 </div>
+<dialog id="communityBox" aria-labelledby="communityTitle">
+<div class="row between"><h2 id="communityTitle">단톡방에 공유하기</h2><button class="icon" id="cancelCommunity" aria-label="공유 창 닫기"><svg class="i"><use href="#close"/></svg></button></div>
+<p id="sourceDay"></p>
+<div class="optionList">
+<label><input type="checkbox" id="withTopics" aria-controls="who">기도제목 포함<small id="emptyTopics" hidden>등록된 제목 없음</small></label>
+<div id="who" hidden>
+<label><input type="checkbox" id="includeB">서석제<small id="noB" hidden>없음</small></label>
+<label><input type="checkbox" id="includeA">윤상진<small id="noA" hidden>없음</small></label>
+</div>
+<label><input type="checkbox" id="withDate">날짜와 주차 포함</label>
+<label><input type="checkbox" id="withTime">인증 시간 포함<small id="emptyTime" hidden>인증 기록 없음</small></label>
+</div>
+<label for="message">미리보기 <small>직접 수정할 수 있어요</small></label>
+<textarea id="message" rows="2" autocomplete="off"></textarea>
+<p id="copyHint">미리보기 문구만 복사해요. 초대 링크는 포함되지 않아요.</p>
+<button id="sendCopy" class="primary">문구 복사하기</button>
+</dialog>
 <dialog id="options"><div class="row between"><h2>공유와 백업</h2><button class="icon" aria-label="닫기" id="closeBtn"><svg class="i"><use href="#close"/></svg></button></div>
 <h3>윤상진(조장) · 서석제</h3>
 <p>월·수·금·토, 자정 전에 서로를 위해 기도하고 카톡으로 “기도했습니다”를 보내요. 각자 이름 아래에 본인이 기도했는지 체크해 주세요.</p>
@@ -298,7 +337,7 @@ function draft(id,obj){
  catch{draftOK=false}
 }
 async function init(){
- paint();$('share').hidden=$('invite').hidden=$('refresh').hidden=!valid;
+ paint();$('invite').hidden=$('refresh').hidden=!valid;
  $('about').textContent='초대 링크가 있는 사람은 누구나 두 사람의 기록을 읽고 수정할 수 있어요. 링크는 두 사람만 보관하세요. 내용은 브라우저에서 암호화한 뒤 Google Apps Script에 저장해요. 전송 대기 중인 내용은 이 기기에 임시 저장돼요.';
  if(!valid){status('초대 링크 필요');warn('두 사람의 카톡에 보관한 초대 링크 전체를 열어 주세요. 공개 주소에서는 기록을 볼 수 없어요.');return}
  try{
@@ -416,7 +455,69 @@ async function copy(s,done){
  try{await navigator.clipboard.writeText(s);say(done)}catch{prompt('아래 내용을 직접 복사해 주세요.',s)}
 }
 $('copy').onclick=()=>copy('기도했습니다','“기도했습니다”를 복사했어요.');
-$('invite').onclick=$('share').onclick=()=>{$('options').close();if(ready)copy(location.origin+location.pathname+'#'+hash,'초대 링크를 복사했어요. 두 사람만 보관하세요.');else say('연결을 먼저 확인해 주세요.')};
+$('invite').onclick=()=>{$('options').close();if(ready)copy(location.origin+location.pathname+'#'+hash,'초대 링크를 복사했어요. 두 사람만 보관하세요.');else say('연결을 먼저 확인해 주세요.')};
+
+// Capture only the selected day's fields. Live sync must not change a reviewed message.
+const communityBox=$('communityBox'), message=$('message');
+const shortMessage='석제 & 상진 서로를 위해 기도했습니다!';
+const copyHint=$('copyHint').textContent;
+let snapshot=null;
+function makeMessage(dayInfo,options){
+ const lines=[shortMessage];
+ if(options.date)lines.push(weekOf(dayInfo.date)+'주차 | '+title(dayInfo.date));
+ if(options.topics){
+   for(const p of dayInfo.people){
+     if(options[p.id]&&p.topic)lines.push('', '🌿 '+p.name,p.topic);
+   }
+ }
+ if(options.time){
+   const times=dayInfo.people.filter(p=>p.stamp).map(p=>p.name+' '+displayStamp(p.stamp,dayInfo.date).replace(/ 체크$/,''));
+   if(times.length)lines.push('','인증 시간',...times);
+ }
+ return lines.join('\n');
+}
+function updateCopyButton(){
+ $('sendCopy').disabled=!message.value.trim();
+ message.style.height='auto';
+ message.style.height=message.scrollHeight+3+'px';
+}
+function preview(){
+ $('who').hidden=!$('withTopics').checked;
+ message.value=makeMessage(snapshot,{date:$('withDate').checked,topics:$('withTopics').checked,
+   A:$('includeA').checked,B:$('includeB').checked,time:$('withTime').checked});
+ $('copyHint').textContent=copyHint;
+ updateCopyButton();
+ message.scrollTop=0;
+}
+$('community').onclick=()=>{
+ snapshot={date,people:[{id:'B',name:'석제',topic:value(date,'b').trim(),stamp:value(date,'d')},
+                       {id:'A',name:'상진',topic:value(date,'a').trim(),stamp:value(date,'c')}]};
+ $('sourceDay').textContent=weekOf(date)+'주차 · '+title(date);
+ for(const id of ['withTopics','withDate','withTime'])$(id).checked=false;
+ for(const p of snapshot.people){
+   const box=$('include'+p.id);
+   box.disabled=!p.topic;box.checked=!!p.topic;$('no'+p.id).hidden=!!p.topic;
+ }
+ $('emptyTopics').hidden=snapshot.people.some(p=>p.topic);
+ $('emptyTime').hidden=snapshot.people.some(p=>p.stamp);
+ $('withTime').disabled=!$('emptyTime').hidden;
+ communityBox.showModal();preview();communityBox.scrollTop=0;
+};
+for(const id of ['withTopics','includeA','includeB','withDate','withTime'])$(id).onchange=preview;
+message.oninput=()=>{updateCopyButton();$('copyHint').textContent='옵션을 바꾸면 수정한 문구가 초기화돼요. 기도 기록은 그대로 유지돼요.'};
+$('cancelCommunity').onclick=()=>communityBox.close();
+communityBox.onclose=()=>{snapshot=null;message.value=''};
+$('sendCopy').onclick=async()=>{
+ const text=message.value.trim();
+ if(!text)return;
+ try{
+   await navigator.clipboard.writeText(text);
+   communityBox.close();say('문구를 복사했어요. 단톡방에 붙여 넣으세요.');
+ }catch{
+   message.focus();message.select();
+   $('copyHint').textContent='자동 복사가 안 돼요. 선택된 문구를 길게 눌러 복사해 주세요.';
+ }
+};
 function markdown(one){
  $('options').close();
  let days=stored().filter(d=>!one||weekOf(date)===weekOf(d));
