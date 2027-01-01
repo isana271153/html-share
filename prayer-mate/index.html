@@ -13,9 +13,9 @@
 :root{--ink:#29263e;--sub:#706d83;--violet:#6548ac;--line:#e7e4ef;--tint:#f0ebfc;--shadow:0 4px 16px #41307106}
 body{margin:0;background:#f8f7fc;color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.03em;word-break:keep-all;overflow-wrap:anywhere}
 button,textarea,input{font:inherit;color:inherit;letter-spacing:inherit}
-button,summary{cursor:pointer;touch-action:manipulation}
+button{cursor:pointer;touch-action:manipulation}
 button{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:none;background:transparent;padding:0;min-height:40px;border-radius:12px;font-size:14px;font-weight:650}
-button:hover,summary:hover{color:var(--violet);filter:brightness(.96)}
+button:hover{color:var(--violet);filter:brightness(.96)}
 textarea:disabled{opacity:.8}button:disabled{opacity:.35;cursor:default}
 :focus-visible{outline:3px solid #9379d5;outline-offset:2px}
 svg{display:block;flex-shrink:0}
@@ -49,8 +49,6 @@ h1{font-size:34px;margin:5px 0 19px;color:#30254c;font-weight:800}
 .section{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:27px 0 15px}
 h2{font-size:21px}
 .light{background:white;color:#605084;border:1px solid var(--line);padding:0 14px;box-shadow:var(--shadow)}
-#copy .i{width:16px;height:16px}
-.actions{display:flex;align-items:center;gap:8px}
 #community{padding:0 15px;background:var(--violet);color:white}
 #community .i{width:17px;height:17px}
 #communityBox{padding:22px}
@@ -65,15 +63,14 @@ h2{font-size:21px}
 #communityBox p{margin:4px 0 10px}
 #communityBox #sendCopy{margin-bottom:0}
 @media(max-width:500px){
- .actions{gap:6px}.actions #copy,#community{font-size:14px;padding:0 11px;gap:5px}
+ #community{font-size:14px;padding:0 11px;gap:5px}
  #communityBox{padding:17px}#who{margin-left:12px}
 }
 @media(max-width:360px){
- .actions #copy,#community{padding:0 9px;font-size:13px}
- .actions #copy .i{display:none}
+ #community{padding:0 9px;font-size:13px}
 }
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.card,details,.entry,.empty{background:white;border-radius:20px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.card,#weekly,.entry,.empty{background:white;border-radius:20px;border:1px solid var(--line);box-shadow:var(--shadow)}
 .card{padding:21px 23px 17px;display:flex;flex-direction:column;--accent:var(--violet);--bg:var(--tint)}
 .card+.card{--accent:#a4542b;--bg:#fff0e4}
 h3{font-size:18px}
@@ -90,13 +87,23 @@ textarea::placeholder,input::placeholder{color:#888599}
 .done input:checked+.box{background:var(--accent);border-color:transparent;color:white}
 .done:has(:checked){color:var(--accent)}
 .done small{margin-left:auto;font-size:13px;color:var(--sub);font-weight:400}
-details{margin-top:18px}
-summary{display:flex;align-items:center;gap:10px;list-style:none;font-size:16px;font-weight:700;padding:19px 23px}
-summary::-webkit-details-marker{display:none}
-summary .i:first-child{color:var(--violet);width:21px;height:21px}
-summary .i:last-child{margin-left:auto;color:var(--sub)}
-details[open] summary .i:last-child{transform:rotate(180deg)}
-details>div{padding:0 22px 22px}
+#weekly{margin-top:18px;padding:20px 23px 14px}
+#weekly h2{font-size:17px}
+#weekRange,#term{font-size:14px;color:var(--sub)}
+#term{text-align:center;margin-top:22px}
+#weekly table{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:10px;text-align:center;font-size:15px}
+#weekly th{font-weight:600;padding:8px 0}
+#weekly th:first-child{text-align:left;width:118px}
+#weekly thead th{font-size:14px;color:var(--sub);font-weight:500}
+#weekly tbody tr{border-top:1px solid #f1eff7}
+#weekly .i{width:20px;height:20px;color:#8265bd;margin:auto}
+#weekly .selected{color:var(--violet);font-weight:700}
+#weekly .solo{max-width:320px}
+#weekly .solo th:first-child{width:58%}
+#days .note{margin:0;background:#fff9;padding:9px 12px;border-radius:12px;color:#574586;font-weight:600}
+#rest,#finished{margin:20px 0 0;text-align:center;font-size:15px;color:#605084}
+#rest button{margin:14px auto 0;padding:0 16px}
+#week{white-space:nowrap}
 footer{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:7px 14px;margin:19px 0 35px;color:var(--sub);font-size:14px}
 footer button{color:var(--violet)}
 #storage{display:flex;align-items:center;gap:6px}
@@ -144,15 +151,19 @@ h1{font-size:26px;margin:3px 0 21px}
 .card .row{gap:9px}
 h3{font-size:17px}
 .card textarea{min-height:89px;margin:12px 0 6px;padding:11px 12px}
-details{margin-top:12px;border-radius:17px}
-summary{padding:17px}
-details>div{padding:0 16px 16px}
+#weekly{margin-top:12px;border-radius:17px;padding:16px 15px 10px}
+#weekly th:first-child{width:94px}
+#weekly table{font-size:14px}
+#weekly h2{font-size:16px}
+#weekRange,#term{font-size:13px}
+#term{margin-top:16px}
 footer{margin-top:14px;font-size:13px;gap:6px 10px}
 }
 @media(max-width:380px){
+.weeks button{width:31px}.weeks b{font-size:15px}#jump{padding:0 7px;margin-left:4px}
 .wrap{width:calc(100% - 22px)}header{gap:4px}.brand{font-size:16px}.brand svg{width:25px}nav button{padding:0 7px;font-size:13px}
 #banner{padding-left:13px;padding-right:13px}#days button{font-size:13px;padding:0 4px}
-#days span{font-size:13px}#copy{font-size:13px}
+#days span{font-size:13px}
 }
 </style>
 </head>
@@ -207,11 +218,18 @@ footer{margin-top:14px;font-size:13px;gap:6px 10px}
 <div class="weeks"><button id="prev" aria-label="이전 주"><svg class="i" style="transform:rotate(90deg)"><use href="#down"/></svg></button><b id="week"></b><button id="next" aria-label="다음 주"><svg class="i" style="transform:rotate(-90deg)"><use href="#down"/></svg></button><button id="jump" hidden>이번 주</button></div>
 <h1 id="date"></h1><div id="days"></div>
 </section>
-<div class="section"><h2>기도제목</h2><div class="actions"><button class="light" id="copy"><svg class="i" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5q0-2-3-2H6Q3 3 3 6v6q0 3 2 3"/></svg>개인 인증 복사</button><button id="community" aria-haspopup="dialog"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 10.5 7-4m-7 7 7 4"/></svg>공유하기</button></div></div>
+<div id="rest" hidden><p>비전트립 기간에는 잠시 쉬어가요.<br>1월 23일 토요일에 다시 만나요.</p><button class="light" id="resume">2주차 일정 보기</button></div>
+<div id="daily">
+<div class="section"><h2>기도제목</h2><button id="community" aria-haspopup="dialog"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 10.5 7-4m-7 7 7 4"/></svg>공유하기</button></div>
 <div class="grid" id="cards"></div>
-<details id="thanks"><summary><svg class="i" viewBox="0 0 24 24"><path d="M12 21C-7 10 5-2 12 7C19-2 31 10 12 21Z"/></svg>기도 응답과 감사<svg class="i"><use href="#down"/></svg></summary><div><textarea id="e" maxlength="1450" rows="3" aria-label="기도 응답과 감사" placeholder="응답받은 기도나 감사한 일을 남겨 보세요."></textarea></div></details>
+<section id="weekly" aria-labelledby="weeklyTitle">
+<div class="row between"><h2 id="weeklyTitle">주간 기도 현황</h2><span id="weekRange"></span></div>
+<table aria-labelledby="weeklyTitle" id="progress"></table>
+</section>
+</div>
+<p id="term">1월 2일 ~ 2월 27일 · 1월 11일 ~ 22일은 비전트립으로 쉬어요.</p>
 </main>
-<main id="history" hidden><div class="section"><h2>기록 모아보기</h2><button id="export" class="light">옵시디언으로 저장</button></div><input id="search" type="search" aria-label="기록 검색" placeholder="이름, 기도제목, 감사 내용 검색"><div id="list"></div></main>
+<main id="history" hidden><p id="finished" hidden>2월 27일에 기도 메이트를 마쳤어요. 함께 나눈 기도제목을 돌아보세요.</p><div class="section"><h2>기록 모아보기</h2><button id="export" class="light">옵시디언으로 저장</button></div><input id="search" type="search" aria-label="기록 검색" placeholder="이름이나 기도제목 검색"><div id="list"></div></main>
 <footer><span id="storage" role="status">연결 확인 중</span><button id="refresh">새로고침</button></footer>
 </div>
 <dialog id="communityBox" aria-labelledby="communityTitle">
@@ -223,7 +241,6 @@ footer{margin-top:14px;font-size:13px;gap:6px 10px}
 <label><input type="checkbox" id="includeB">서석제<small id="noB" hidden>없음</small></label>
 <label><input type="checkbox" id="includeA">윤상진<small id="noA" hidden>없음</small></label>
 </div>
-<label><input type="checkbox" id="withDate">날짜와 주차 포함</label>
 <label><input type="checkbox" id="withTime">인증 시간 포함<small id="emptyTime" hidden>인증 기록 없음</small></label>
 </div>
 <label for="message">미리보기 <small>직접 수정할 수 있어요</small></label>
@@ -233,12 +250,12 @@ footer{margin-top:14px;font-size:13px;gap:6px 10px}
 </dialog>
 <dialog id="options"><div class="row between"><h2>공유와 백업</h2><button class="icon" aria-label="닫기" id="closeBtn"><svg class="i"><use href="#close"/></svg></button></div>
 <h3>윤상진(조장) · 서석제</h3>
-<p>월·수·금·토, 자정 전에 서로를 위해 기도하고 카톡으로 “기도했습니다”를 보내요. 각자 이름 아래에 본인이 기도했는지 체크해 주세요.</p>
+<p>1월 2일부터 2월 27일까지 월·수·금·토에 서로를 위해 기도해요. 비전트립 기간(1월 11일~22일)은 쉬고 1월 23일에 다시 시작해요.</p>
 <p id="about"></p>
 <button id="invite" class="primary">초대 링크 복사</button>
 <hr>
 <h3>옵시디언으로 가져가기</h3>
-<p>마크다운 파일을 옵시디언 보관함에 넣으면 바로 읽을 수 있어요. 내보낸 파일은 암호화되지 않으니 개인 폴더에 보관해 주세요.</p>
+<p>기도제목만 날짜별로 저장해요. 마크다운 파일을 옵시디언 보관함에 넣으면 바로 읽을 수 있어요. 내보낸 파일은 암호화되지 않으니 개인 폴더에 보관해 주세요.</p>
 <button id="thisWeek" class="light">선택한 주 저장 (.md)</button>
 <button id="all" class="light">기록 전체 저장 (.md)</button>
 </dialog>
@@ -250,17 +267,28 @@ const $=id=>document.getElementById(id), names=['윤상진(조장)','서석제']
 const endpoint='https://script.google.com/macros/s/AKfycbxh1NuGRzSa1t86F1x6wkEEjikBCus3mllAnF7g2ANakDWUad0QvvOVQffohpErcX2HkA/exec';
 const check='<svg class="i"><use href="#check"/></svg>';
 const badges=['<path d="M16 26V15" stroke="#6744a7" stroke-width="2"/><path fill="#7957ba" d="M16 19Q4 19 5 8Q16 8 16 19"/><path fill="#a287df" d="M16 16Q16 5 28 5Q28 16 16 16"/>','<g fill="#ee965c"><ellipse cx="16" cy="16" rx="5" ry="13"/><ellipse cx="16" cy="16" rx="5" ry="13" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="5" ry="13" transform="rotate(-60 16 16)"/></g><circle cx="16" cy="16" r="4" fill="#fff4cd"/>'];
-const fields=['a','b','c','d','e'], topics=['a','b'], checks=['c','d'];
+const fields=['a','b','c','d'], topics=['a','b'], checks=['c','d'];
 names.forEach((name,i)=>{
  $('cards').insertAdjacentHTML('beforeend','<section class="card"><div class="row"><div class="badge"><svg width="27" height="27" viewBox="0 0 32 32" aria-hidden="true">'+badges[i]+'</svg></div><h3>'+name+'</h3><button class="previous" id="old'+i+'" hidden>지난 제목 불러오기</button></div><textarea rows="2" maxlength="1450" id="'+topics[i]+'" aria-label="'+name+' 기도제목" placeholder="기도제목을 적거나 붙여 넣으세요."></textarea><label class="done"><input type="checkbox" id="'+checks[i]+'" aria-label="'+name+' 기도 인증"><span class="box">'+check+'</span>기도했습니다<small id="stamp'+i+'"></small></label></section>');
 });
-const iso=d=>new Date(d).toISOString().slice(0,10), day=86400000, base=Date.UTC(2027,0,4);
-const kst=()=>new Date(Date.now()+9*3600000).toISOString(), today=()=>kst().slice(0,10);
-const weekOf=d=>Math.max(0,Math.min(52,Math.floor((Date.parse(d)-base)/(7*day))+1));
-const dates=w=>w?[0,2,4,5].map(i=>iso(base+(7*(w-1)+i)*day)).filter(d=>d.startsWith('2027')):['2027-01-02'];
+// Dates are also the storage keys. Changes to week numbers never move a record.
+const weeks=[
+ ['01-02'],['01-04','01-06','01-08','01-09'],['01-23'],
+ ['01-25','01-27','01-29','01-30'],['02-01','02-03','02-05','02-06'],
+ ['02-08','02-10','02-12','02-13'],['02-15','02-17','02-19','02-20'],
+ ['02-22','02-24','02-26','02-27']
+].map(group=>group.map(d=>'2027-'+d));
+const schedule=weeks.flat(),lastDay=schedule.at(-1);
+const kst=()=>new Date(Date.now()+9*3600000).toISOString(),today=()=>kst().slice(0,10);
+const breakDay=d=>d>='2027-01-11'&&d<='2027-01-22';
+const weekOf=d=>weeks.findIndex(group=>group.includes(d));
+const dates=w=>weeks[w]||[];
 const weekday=d=>'일월화수목금토'[new Date(d).getUTCDay()];
-const closest=()=>{let days=dates(weekOf(today()));return days.find(d=>d>=today())||days.at(-1)};
-const title=d=>+d.slice(5,7)+'월 '+ +d.slice(8)+'일 '+weekday(d)+'요일';
+const closest=(d=today())=>schedule.find(x=>x>=d)||lastDay;
+const shortDate=d=>+d.slice(5,7)+'월 '+ +d.slice(8)+'일';
+const title=d=>shortDate(d)+' '+weekday(d)+'요일';
+const weekLabel=w=>w<0?'기존 기록':w+'주차';
+let sessionDay=today(),resting=breakDay(sessionDay);
 let date=closest(), cache={}, versions={}, pending={}, rev='', busy=false, timer, notifyTimer, conflicts=[],ready=false,connected=false;
 const value=(d,f)=>cache[d+'-'+f]||'';
 const stored=()=>[...new Set(Object.keys(cache).filter(id=>cache[id].trim()).map(id=>id.slice(0,10)))].sort();
@@ -269,16 +297,43 @@ function warn(s=''){$('warning').textContent=s;$('warning').hidden=!s}
 function status(s){$('storage').textContent=s}
 function el(tag,t){let e=document.createElement(tag);e.textContent=t;return e}
 function resize(e){if(e.offsetWidth){e.style.height='auto';if(e.scrollHeight>e.clientHeight)e.style.height=(e.scrollHeight+3)+'px'}}
+function weekly(w){
+ const days=dates(w), table=$('progress');
+ const period=days.length===1?shortDate(date):shortDate(days[0])+' ~ '+ +days.at(-1).slice(8)+'일';
+ $('weekRange').textContent=weekLabel(w)+' · '+period;
+ table.classList.toggle('solo',days.length===1);
+ table.replaceChildren();
+ const head=table.createTHead().insertRow();
+ head.append(el('th','이름'));
+ for(const d of days){
+   const th=el('th',weekday(d)+' '+ +d.slice(8));
+   th.scope='col';if(d===date)th.className='selected';head.append(th)
+ }
+ const body=table.createTBody();
+ names.forEach((n,i)=>{
+   const row=body.insertRow(),who=el('th',n);who.scope='row';row.append(who);
+   for(const d of days){
+     const cell=row.insertCell();
+     if(value(d,checks[i])){cell.innerHTML=check;cell.setAttribute('aria-label','기도했습니다')}
+   }
+ })
+}
 function calendar(){
  const w=weekOf(date);
- $('week').textContent=w+'주차';$('prev').disabled=!w;$('next').disabled=w>=52;$('jump').hidden=date===closest();
- $('date').textContent=title(date);$('days').replaceChildren();
- for(let d of dates(w)){
-   let b=el('button',weekday(d)+' '+ +d.slice(8));b.setAttribute('aria-pressed',d===date);b.setAttribute('aria-label',title(d));
-   if(checks.every(f=>value(d,f)))b.insertAdjacentHTML('beforeend',check);
-   b.onclick=()=>openDay(d);$('days').append(b);
+ $('term').hidden=resting;$('daily').hidden=resting;$('rest').hidden=!resting;
+ $('week').textContent=resting?'비전트립':weekLabel(w)+(w===7?' · 마지막 주':'');
+ $('prev').disabled=!resting&&w===0;$('next').disabled=!resting&&w===weeks.length-1;
+ $('jump').hidden=resting||(!breakDay(today())&&date===closest());
+ $('jump').textContent=breakDay(today())?'비전트립':today()>lastDay?'마지막 날':'가까운 일정';
+ $('date').textContent=resting?'1월 11일 ~ 22일':title(date);
+ $('days').replaceChildren();
+ if(resting){const note=el('span','기도 메이트 쉬는 기간');note.className='note';$('days').append(note);return}
+ for(const d of dates(w)){
+   const b=el('button',weekday(d)+' '+ +d.slice(8));b.setAttribute('aria-pressed',d===date);b.setAttribute('aria-label',title(d));
+   b.onclick=()=>openDay(d);$('days').append(b)
  }
- if(!w)$('days').append(el('span','첫 기도'));
+ if(w===0||w===2)$('days').append(el('span',w===0?'첫 기도':'비전트립 후 첫 기도'));
+ weekly(w)
 }
 function displayStamp(s,d){return s?(s.slice(0,10)===d?'':+s.slice(5,7)+'/'+ +s.slice(8,10)+' ')+s.slice(11,16)+' 체크':''}
 function prior(f){return stored().reverse().find(d=>d<date&&value(d,f).trim())}
@@ -291,32 +346,34 @@ function paint(){
    else{if(input.value!==v)input.value=v;resize(input)}
  }
  topics.forEach((f,i)=>$('old'+i).hidden=!ready||!!value(date,f)||!prior(f));
- if(value(date,'e'))$('thanks').open=true;
  if(!$('history').hidden)renderList();
 }
-function openDay(d){date=d;$('thanks').open=!!value(date,'e');view(false)}
+function openDay(d){if(weekOf(d)<0)return;date=d;resting=false;view(false)}
+function home(){sessionDay=today();$('finished').hidden=sessionDay<=lastDay;date=closest();resting=breakDay(sessionDay);view(sessionDay>lastDay)}
 function view(archive){
  $('write').hidden=archive;$('history').hidden=!archive;
  $('archive').setAttribute('aria-pressed',archive);$('journal').setAttribute('aria-pressed',!archive);
  if(archive)renderList();else paint();
 }
 function renderList(){
- const q=$('search').value.trim().toLowerCase(),list=$('list');list.replaceChildren();let last=-1;
+ const q=$('search').value.trim().toLowerCase(),list=$('list');list.replaceChildren();let last=null;
  for(const d of stored().reverse()){
-   let matches=fields.map(f=>value(d,f)).concat(d,title(d),...names.filter((n,i)=>value(d,topics[i])||value(d,checks[i]))).join(' ').toLowerCase();
+   let matches=[...fields,'e'].map(f=>value(d,f)).concat(d,title(d),...names.filter((n,i)=>value(d,topics[i])||value(d,checks[i]))).join(' ').toLowerCase();
    if(!matches.includes(q))continue;
    let w=weekOf(d);
-   if(w!==last){list.append(el('h3',w+'주차'));last=w}
+   if(w!==last){list.append(el('h3',weekLabel(w)));last=w}
    const box=el('article',''),line=el('div',''),btn=el('button','기록 열기');
    box.className='entry';line.className='row between';btn.onclick=()=>{openDay(d);window.scrollTo(0,0)};
-   line.append(el('b',title(d)),btn);box.append(line);
+   line.append(el('b',title(d)));if(w>=0)line.append(btn);box.append(line);
    names.forEach((n,i)=>{
-    let t=value(d,checks[i]);box.append(el('strong',n+'  ·  '+(t?'기도 완료  '+displayStamp(t,d):'미인증')),el('p',value(d,topics[i])||'—'));
+    const t=value(d,checks[i]),topic=value(d,topics[i]);
+    if(t||topic)box.append(el('strong',n+(t?'  ✓':'')));
+    if(topic)box.append(el('p',topic));
    });
-   if(value(d,'e'))box.append(el('strong','기도 응답과 감사'),el('p',value(d,'e')));
+   if(value(d,'e'))box.append(el('strong','이전 메모'),el('p',value(d,'e')));
    list.append(box)
  }
- if(last<0){const e=el('div','');e.className='empty';e.append(el('b',q?'검색 결과가 없어요.':'아직 기록이 없어요.'),el('p',q?'다른 단어로 검색해 보세요.':'기도제목과 인증을 남기면 날짜별로 모여요.'));list.append(e)}
+ if(last===null){const e=el('div','');e.className='empty';e.append(el('b',q?'검색 결과가 없어요.':'아직 기록이 없어요.'),el('p',q?'다른 단어로 검색해 보세요.':'기도제목과 인증을 남기면 날짜별로 모여요.'));list.append(e)}
 }
 const hash=location.hash.slice(1), valid=/^[0-9a-f]{64}$/.test(hash);
 const enc=new TextEncoder(),dec=new TextDecoder(),bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
@@ -337,7 +394,7 @@ function draft(id,obj){
  catch{draftOK=false}
 }
 async function init(){
- paint();$('invite').hidden=$('refresh').hidden=!valid;
+ home();$('invite').hidden=$('refresh').hidden=!valid;
  $('about').textContent='초대 링크가 있는 사람은 누구나 두 사람의 기록을 읽고 수정할 수 있어요. 링크는 두 사람만 보관하세요. 내용은 브라우저에서 암호화한 뒤 Google Apps Script에 저장해요. 전송 대기 중인 내용은 이 기기에 임시 저장돼요.';
  if(!valid){status('초대 링크 필요');warn('두 사람의 카톡에 보관한 초대 링크 전체를 열어 주세요. 공개 주소에서는 기록을 볼 수 없어요.');return}
  try{
@@ -418,7 +475,7 @@ function resolveNext(){
  if(!conflicts.length){queue(50);return}
  let {id,v}=conflicts[0],d=id.slice(0,10),f=id.slice(-1),isCheck=checks.includes(f);
  const fmt=s=>isCheck?displayStamp(s,d)||'미인증':s||'(빈칸)';
- $('confLabel').textContent=title(d)+' · '+['윤상진 기도제목','서석제 기도제목','윤상진 인증','서석제 인증','기도 응답과 감사'][fields.indexOf(f)];
+ $('confLabel').textContent=title(d)+' · '+(['윤상진 기도제목','서석제 기도제목','윤상진 인증','서석제 인증'][fields.indexOf(f)]||'이전 메모');
  $('mine').textContent=fmt(cache[id]);$('theirs').textContent=fmt(v);
  $('combine').hidden=isCheck||!v||!cache[id]||cache[id].length+v.length>1448;
  status('수정 내용 확인 필요');$('conf').showModal();
@@ -438,23 +495,24 @@ for(let f of fields){
     const v=flag?(box.checked?kst():''):box.value;
     edit(date+'-'+f,v);
     if(flag){$('stamp'+checks.indexOf(f)).textContent=displayStamp(v,date);calendar()}
-    else{resize(box);if(f!=='e')$('old'+topics.indexOf(f)).hidden=!!v||!prior(f)}
+    else{resize(box);$('old'+topics.indexOf(f)).hidden=!!v||!prior(f)}
  };
  box.onblur=()=>{if(dirty())queue(80)}
 }
 topics.forEach((f,i)=>$('old'+i).onclick=()=>{let d=prior(f);if(d&&!$(f).value){$(f).value=value(d,f);$(f).oninput();$(f).focus()}});
-$('prev').onclick=()=>openDay(dates(weekOf(date)-1)[0]);
-$('next').onclick=()=>openDay(dates(weekOf(date)+1)[0]);
-$('jump').onclick=$('home').onclick=()=>openDay(closest());
+$('prev').onclick=()=>openDay(resting?dates(1).at(-1):dates(weekOf(date)-1)[0]);
+$('next').onclick=()=>openDay(resting?dates(2)[0]:dates(weekOf(date)+1)[0]);
+$('resume').onclick=()=>openDay(dates(2)[0]);
+$('home').onclick=home;
+$('jump').onclick=()=>breakDay(today())?home():openDay(closest());
 $('journal').onclick=()=>view(false);$('archive').onclick=()=>view(true);
 $('search').oninput=renderList;
 $('refresh').onclick=()=>{if(!busy){status('연결 확인 중…');sync()}};
-$('settings').onclick=()=>{$('thisWeek').textContent=weekOf(date)+'주차 저장 (.md)';$('options').showModal()};
+$('settings').onclick=()=>{$('thisWeek').hidden=resting;$('thisWeek').textContent=weekOf(date)+'주차 저장 (.md)';$('options').showModal()};
 $('closeBtn').onclick=()=>$('options').close();
 async function copy(s,done){
  try{await navigator.clipboard.writeText(s);say(done)}catch{prompt('아래 내용을 직접 복사해 주세요.',s)}
 }
-$('copy').onclick=()=>copy('기도했습니다','“기도했습니다”를 복사했어요.');
 $('invite').onclick=()=>{$('options').close();if(ready)copy(location.origin+location.pathname+'#'+hash,'초대 링크를 복사했어요. 두 사람만 보관하세요.');else say('연결을 먼저 확인해 주세요.')};
 
 // Capture only the selected day's fields. Live sync must not change a reviewed message.
@@ -463,8 +521,9 @@ const shortMessage='석제 & 상진 서로를 위해 기도했습니다!';
 const copyHint=$('copyHint').textContent;
 let snapshot=null;
 function makeMessage(dayInfo,options){
- const lines=[shortMessage];
- if(options.date)lines.push(weekOf(dayInfo.date)+'주차 | '+title(dayInfo.date));
+ const d=dayInfo.date;
+ const lines=['🙏 기도 메이트 '+weekLabel(weekOf(d))+' · '+shortDate(d)+'('+weekday(d)+')',shortMessage];
+ if(d===lastDay)lines.push('','두 달간의 기도 메이트를 마무리합니다 :)');
  if(options.topics){
    for(const p of dayInfo.people){
      if(options[p.id]&&p.topic)lines.push('', '🌿 '+p.name,p.topic);
@@ -483,7 +542,7 @@ function updateCopyButton(){
 }
 function preview(){
  $('who').hidden=!$('withTopics').checked;
- message.value=makeMessage(snapshot,{date:$('withDate').checked,topics:$('withTopics').checked,
+ message.value=makeMessage(snapshot,{topics:$('withTopics').checked,
    A:$('includeA').checked,B:$('includeB').checked,time:$('withTime').checked});
  $('copyHint').textContent=copyHint;
  updateCopyButton();
@@ -493,7 +552,7 @@ $('community').onclick=()=>{
  snapshot={date,people:[{id:'B',name:'석제',topic:value(date,'b').trim(),stamp:value(date,'d')},
                        {id:'A',name:'상진',topic:value(date,'a').trim(),stamp:value(date,'c')}]};
  $('sourceDay').textContent=weekOf(date)+'주차 · '+title(date);
- for(const id of ['withTopics','withDate','withTime'])$(id).checked=false;
+ for(const id of ['withTopics','withTime'])$(id).checked=false;
  for(const p of snapshot.people){
    const box=$('include'+p.id);
    box.disabled=!p.topic;box.checked=!!p.topic;$('no'+p.id).hidden=!!p.topic;
@@ -503,7 +562,7 @@ $('community').onclick=()=>{
  $('withTime').disabled=!$('emptyTime').hidden;
  communityBox.showModal();preview();communityBox.scrollTop=0;
 };
-for(const id of ['withTopics','includeA','includeB','withDate','withTime'])$(id).onchange=preview;
+for(const id of ['withTopics','includeA','includeB','withTime'])$(id).onchange=preview;
 message.oninput=()=>{updateCopyButton();$('copyHint').textContent='옵션을 바꾸면 수정한 문구가 초기화돼요. 기도 기록은 그대로 유지돼요.'};
 $('cancelCommunity').onclick=()=>communityBox.close();
 communityBox.onclose=()=>{snapshot=null;message.value=''};
@@ -518,29 +577,53 @@ $('sendCopy').onclick=async()=>{
    $('copyHint').textContent='자동 복사가 안 돼요. 선택된 문구를 길게 눌러 복사해 주세요.';
  }
 };
+function makeMarkdown(one){
+ const w=weekOf(date), range=one?dates(w):schedule;
+ const days=stored().filter(d=>(!one||weekOf(d)===w)&&topics.some(f=>value(d,f).trim()));
+ if(!days.length)return '';
+ const label=one?'기도 메이트 '+weekLabel(w):'기도 메이트';
+ const out=['---','tags:','  - 기도메이트','  - 중보기도','period: '+range[0]+' ~ '+range.at(-1)];
+ if(one)out.push('week: '+w);
+ out.push('---','','# '+label,'');
+ let previous=null;
+ for(const d of days){
+   const num=weekOf(d);
+   if(previous!==null)out.push('---','');
+   if(!one&&num!==previous)out.push('## '+weekLabel(num),'');
+   previous=num;
+   out.push((one?'## ':'### ')+title(d),'');
+   topics.forEach((field,i)=>{
+     const topic=value(d,field).trim();
+     if(!topic)return;
+     out.push((one?'### ':'#### ')+names[i].replace('(조장)',''),'');
+     for(const line of topic.split(/\r?\n/)){
+       if(line.trim())out.push('- '+line.trim().replace(/^(?:[-*+•▪]|[0-9]+[.)])\s+/,'')); 
+     }
+     out.push('');
+   })
+ }
+ return out.join('\n')
+}
 function markdown(one){
  $('options').close();
- let days=stored().filter(d=>!one||weekOf(date)===weekOf(d));
- if(!days.length){say('저장할 기록이 없어요.');return}
- let out=['# 기도 메이트',''],last=-1;
- for(let d of days){
-   let w=weekOf(d);
-   if(w!==last){last=w;out.push('## '+w+'주차','')}
-   out.push('### '+d+' ('+weekday(d)+')','');
-   names.forEach((n,i)=>{
-     let s=value(d,checks[i]);out.push('#### '+n,'',value(d,topics[i])||'—','','- ['+(s?'x':' ')+'] 기도했습니다 '+displayStamp(s,d),'')
-   });
-   if(value(d,'e'))out.push('#### 기도 응답과 감사','',value(d,'e'),'')
- }
- const a=el('a','');a.href=URL.createObjectURL(new Blob([out.join('\n')],{type:'text/markdown;charset=utf-8'}));
- a.download='기도메이트-'+(one?weekOf(date)+'주차':'전체')+'-'+today()+'.md';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ const text=makeMarkdown(one);
+ if(!text){say('저장할 기도제목이 없어요.');return}
+ const a=el('a','');a.href=URL.createObjectURL(new Blob([text],{type:'text/markdown;charset=utf-8'}));
+ a.download='기도메이트-'+(one?weekLabel(weekOf(date)):'전체')+'-'+today()+'.md';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
 $('all').onclick=$('export').onclick=()=>markdown(false);$('thisWeek').onclick=()=>markdown(true);
 window.addEventListener('resize',()=>topics.forEach(f=>resize($(f))));
 window.addEventListener('online',()=>queue(100));
 window.addEventListener('beforeunload',e=>{if(dirty()){e.preventDefault();e.returnValue=''}});
 window.addEventListener('hashchange',()=>location.reload());
-document.addEventListener('visibilitychange',()=>{if(!document.hidden||dirty())sync();else clearTimeout(timer)});
+function checkDay(){
+ if(!document.hidden&&sessionDay!==today()&&!dirty()&&!document.querySelector('dialog[open],textarea:focus,input:focus')){
+   if(resting||date===closest(sessionDay)||breakDay(today())||today()>lastDay)home();
+   else sessionDay=today();
+ }
+}
+setInterval(checkDay,60000);
+document.addEventListener('visibilitychange',()=>{checkDay();if(!document.hidden||dirty())sync();else clearTimeout(timer)});
 init();
 </script>
 </body>
